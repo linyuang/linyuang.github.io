@@ -1,0 +1,25 @@
+{
+  "srcDir": "src",
+  "testDir": "tests",
+  "sourceExtensions": [
+    ".ts",
+    ".tsx",
+    ".js",
+    ".jsx",
+    ".mjs",
+    ".cjs",
+    ".py",
+    ".go",
+    ".java",
+    ".rs",
+    ".kt",
+    ".cs",
+    ".rb",
+    ".php",
+    ".c",
+    ".cpp",
+    ".h",
+    ".swift"
+  ],
+  "testFilePattern": "(\\.test\\.|\\.spec\\.|_test\\.|test_)"
+}
