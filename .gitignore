@@ -1,0 +1,9 @@
+# 构建产物与本地工具，不纳入版本管理
+/public/
+/src/site/public/
+/resources/
+/.tools/
+.hugo_build.lock
+node_modules/
+.workbuddy/memory/
+*.log

@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article class="post">
+  <h1>{{ .Title }}</h1>
+  <p class="post-meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">发布 {{ .Date.Format "2006-01-02" }}</time>
+    {{ with .Lastmod }}<time datetime="{{ .Format "2006-01-02" }}">更新 {{ .Format "2006-01-02" }}</time>{{ end }}
+    {{ with .Params.categories }}<span class="post-cat">{{ delimit . " / " }}</span>{{ end }}
+  </p>
+  {{ with .Description }}<p class="post-lead">{{ . }}</p>{{ end }}
+  <div class="post-body">{{ .Content }}</div>
+  {{ with .Params.tags }}<p class="post-tags">{{ delimit . " · " }}</p>{{ end }}
+</article>
+{{ end }}

@@ -1,0 +1,32 @@
+# 站点配置（FR-01 / FR-02）：上线前把 baseURL 替换为你本人实名注册的自有域名。
+baseURL = 'https://example.com/'
+languageCode = 'zh-CN'
+defaultContentLanguage = 'zh-cn'
+title = '个人博客'
+enableRobotsTXT = true
+enableGitInfo = false
+
+[languages]
+  [languages.zh-cn]
+    languageName = '简体中文'
+    weight = 1
+
+[params]
+  description = '个人随笔与技术笔记，正文以 Markdown 源文件保存，支持全文 RSS 订阅。'
+  # 评论默认审核后展示：静态站不直出评论，外接服务时须开启审核与反垃圾。
+  commentPolicy = 'moderated-external'
+
+[outputs]
+  home = ['HTML', 'RSS']
+  section = ['HTML', 'RSS']
+  page = ['HTML']
+
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+
+[permalinks]
+  posts = '/posts/:slug/'
+
+[markup.goldmark.renderer]
+  unsafe = false

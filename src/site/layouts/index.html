@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="post-list">
+  {{ range (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
+  <article class="post-card">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="post-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{ with .Params.categories }}<span class="post-cat">{{ delimit . " / " }}</span>{{ end }}
+    </p>
+    <p class="post-summary">{{ .Summary }}</p>
+    {{ with .Params.tags }}<p class="post-tags">{{ delimit . " · " }}</p>{{ end }}
+  </article>
+  {{ end }}
+</section>
+{{ end }}
