@@ -1,0 +1,36 @@
+&lt;?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>linyuang 的博客</title><link>https://linyuang.github.io/</link><description>个人随笔与技术笔记，正文以 Markdown 源文件保存，支持全文 RSS 订阅。</description><language>zh-cn</language><atom:link href="https://linyuang.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>隐私政策</title><link>https://linyuang.github.io/privacy/</link><guid isPermaLink="true">https://linyuang.github.io/privacy/</guid><pubDate>Sun, 27 Dec 2026 10:00:00 +0800</pubDate><description>&lt;h2 id="统计口径"&gt;统计口径&lt;/h2&gt;
+&lt;p&gt;本站默认不启用 Cookie 统计。若后续接入统计，将优先采用无 Cookie 方案，并在此页写明 UV（按日去重访客）与 PV（含重复访问）的定义与数据保留周期。&lt;/p&gt;
+&lt;h2 id="评论与留言"&gt;评论与留言&lt;/h2&gt;
+&lt;p&gt;本站不直出未审核评论。若接入评论服务，评论默认审核后展示，并启用至少一层反垃圾措施；数据可导出。&lt;/p&gt;
+&lt;h2 id="订阅"&gt;订阅&lt;/h2&gt;
+&lt;p&gt;订阅入口为站内全文 RSS，不依赖第三方推送渠道。&lt;/p&gt;</description><content:encoded><![CDATA[<h2 id="统计口径">统计口径</h2>
+<p>本站默认不启用 Cookie 统计。若后续接入统计，将优先采用无 Cookie 方案，并在此页写明 UV（按日去重访客）与 PV（含重复访问）的定义与数据保留周期。</p>
+<h2 id="评论与留言">评论与留言</h2>
+<p>本站不直出未审核评论。若接入评论服务，评论默认审核后展示，并启用至少一层反垃圾措施；数据可导出。</p>
+<h2 id="订阅">订阅</h2>
+<p>订阅入口为站内全文 RSS，不依赖第三方推送渠道。</p>
+]]></content:encoded></item><item><title>你好，世界</title><link>https://linyuang.github.io/posts/%E4%BD%A0%E5%A5%BD%E4%B8%96%E7%95%8C/</link><guid isPermaLink="true">https://linyuang.github.io/posts/%E4%BD%A0%E5%A5%BD%E4%B8%96%E7%95%8C/</guid><pubDate>Sun, 27 Dec 2026 10:00:00 +0800</pubDate><description>&lt;h2 id="为什么从静态站开始"&gt;为什么从静态站开始&lt;/h2&gt;
+&lt;p&gt;文章以 Markdown 源文件的形式保存在 Git 仓库里，不依赖数据库，也不依赖某个平台的后台。换托管商时只需要把仓库推到新地方，文章、图片与历史链接都能一起带走。&lt;/p&gt;
+&lt;h2 id="这篇文章检查了什么"&gt;这篇文章检查了什么&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;首页、文章页、归档页、关于页与 404 页是否齐全。&lt;/li&gt;
+&lt;li&gt;全文 RSS 与 sitemap 是否已生成，文章页是否带有指向主域的 canonical。&lt;/li&gt;
+&lt;li&gt;页面是否干净：不放站外推广位、品牌角标与外部联系方式。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;写作时只需新建一篇 Markdown 文件，填好标题、日期、摘要、栏目和标签即可。&lt;/p&gt;</description><content:encoded><![CDATA[<h2 id="为什么从静态站开始">为什么从静态站开始</h2>
+<p>文章以 Markdown 源文件的形式保存在 Git 仓库里，不依赖数据库，也不依赖某个平台的后台。换托管商时只需要把仓库推到新地方，文章、图片与历史链接都能一起带走。</p>
+<h2 id="这篇文章检查了什么">这篇文章检查了什么</h2>
+<ul>
+<li>首页、文章页、归档页、关于页与 404 页是否齐全。</li>
+<li>全文 RSS 与 sitemap 是否已生成，文章页是否带有指向主域的 canonical。</li>
+<li>页面是否干净：不放站外推广位、品牌角标与外部联系方式。</li>
+</ul>
+<p>写作时只需新建一篇 Markdown 文件，填好标题、日期、摘要、栏目和标签即可。</p>
+]]></content:encoded></item><item><title>归档</title><link>https://linyuang.github.io/archive/</link><guid isPermaLink="true">https://linyuang.github.io/archive/</guid><pubDate>Sun, 27 Dec 2026 10:00:00 +0800</pubDate><description>&lt;p&gt;按日期倒序排列的全部文章。&lt;/p&gt;</description><content:encoded>&lt;p>按日期倒序排列的全部文章。&lt;/p>
+</content:encoded></item><item><title>关于</title><link>https://linyuang.github.io/about/</link><guid isPermaLink="true">https://linyuang.github.io/about/</guid><pubDate>Sun, 27 Dec 2026 10:00:00 +0800</pubDate><description>&lt;p&gt;本站用于长期记录个人随笔与技术笔记，栏目按主题划分，不按月份堆砌。&lt;/p&gt;
+&lt;p&gt;正文以 Markdown 源文件保存并纳入版本管理，图片与附件单独存放。订阅请使用站内 RSS，站点保持干净，不放站外推广位。&lt;/p&gt;</description><content:encoded>&lt;p>本站用于长期记录个人随笔与技术笔记，栏目按主题划分，不按月份堆砌。&lt;/p>
+&lt;p>正文以 Markdown 源文件保存并纳入版本管理，图片与附件单独存放。订阅请使用站内 RSS，站点保持干净，不放站外推广位。&lt;/p>
+</content:encoded></item><item><title>订阅</title><link>https://linyuang.github.io/subscribe/</link><guid isPermaLink="true">https://linyuang.github.io/subscribe/</guid><pubDate>Sun, 27 Dec 2026 10:00:00 +0800</pubDate><description>&lt;p&gt;本站提供全文 RSS 订阅，地址是站点根目录下的 &lt;code&gt;index.xml&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;把该地址加入任意 RSS 阅读器即可收到新文章全文。本站不设置站外引导入口。&lt;/p&gt;</description><content:encoded><![CDATA[<p>本站提供全文 RSS 订阅，地址是站点根目录下的 <code>index.xml</code>。</p>
+<p>把该地址加入任意 RSS 阅读器即可收到新文章全文。本站不设置站外引导入口。</p>
+]]></content:encoded></item></channel></rss>
