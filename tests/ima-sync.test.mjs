@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { applySync, buildPostMarkdown, contentHash, planSync, slugFor } from '../src/ima-sync.mjs';
+import { applySync, buildPostMarkdown, contentHash, planSync, sanitizeBody, slugFor } from '../src/ima-sync.mjs';
 
 const ROOT_FOLDER = 'folder_7543596605527218';
 const TS_FOLDER = 'folder_7543596676812758';
@@ -43,6 +43,7 @@ test('FR-06 生成含来源追溯字段的 Hugo front matter', () => {
   const md = buildPostMarkdown(doc(), whitelist(), '2026-12-29T18:00:00+08:00');
   assert.match(md, /^---\n/);
   assert.match(md, /title: "eslint"/);
+  assert.match(md, /slug: "ima-7543598073511963"/);
   assert.match(md, /ima_media_id: "note_cls1_/);
   assert.match(md, /ima_content_hash: "[0-9a-f]{64}"/);
   assert.match(md, /categories: \["技术"\]/);
@@ -77,6 +78,33 @@ test('FR-06 增量同步：首次创建、无变化跳过、内容变更修订',
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('FR-06 已发布文章缺少 slug 字段时自动修订', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ima-sync-'));
+  try {
+    const posts = join(dir, 'posts');
+    mkdirSync(posts, { recursive: true });
+    const cfg = whitelist();
+    const file = join(posts, `${slugFor(ID)}.md`);
+    writeFileSync(file, '---\ntitle: "eslint"\nima_media_id: "' + ID + '"\nima_content_hash: "' + contentHash(doc().body) + '"\n---\n\n正文', 'utf8');
+    const plan = planSync([doc()], cfg, posts, '2026-12-29T18:00:00+08:00');
+    assert.equal(plan.toUpdate.length, 1);
+    applySync(plan, posts);
+    assert.ok(readFileSync(file, 'utf8').includes('slug: "ima-7543598073511963"'));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('FR-06 清洗 ima 内部图片与残缺 HTML 标签', () => {
+  const raw = '# 2026.12.12\n\n<img src="2/cr0M/example" alt="乱码内容">内部代码</img>\n\n正常正文内容足够长，用于验证清洗后仍保留主体。\n\n<table><tr><td></td>';
+  const clean = sanitizeBody(raw);
+  assert.ok(!clean.includes('<img'));
+  assert.ok(!clean.includes('<table'));
+  assert.ok(clean.includes('正常正文内容足够长'));
+  const md = buildPostMarkdown({ media_id: ID, title: '2026.12.12', folder_path_ids: [ROOT_FOLDER], body: raw }, whitelist());
+  assert.ok(!md.includes('<img'));
 });
 
 test('FR-06 白名单与草稿过滤在同步计划中生效', () => {

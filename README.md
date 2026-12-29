@@ -52,7 +52,17 @@ git push -u origin main
 
 后续切换自有域名时（`docs/个人博客建站方案.md` 为终态规范）：在本人实名账号下注册并开启自动续费，改 `src/site/hugo.toml` 的 `baseURL`、新增 `src/site/static/CNAME`、设置 DNS（主域 CNAME 指向 `<用户名>.github.io`，`www` 301 到主域）并勾选 Enforce HTTPS，同时保留旧路径 301 与旧站过渡期。
 
-## 三、常用校验命令
+## 三、ima 自动同步（每日 23:00）
+
+WorkBuddy 定时自动化每天 23:00 从 ima「yuang的知识库」的「学习」目录采集合白名单的笔记，写入 `.ima-sync/input.json` 后执行：
+
+```bash
+node scripts/run-ima-sync.mjs
+```
+
+流程：白名单二次校验 → 占位草稿过滤与正文清洗 → `ima_media_id` + SHA-256 增量比对 → Hugo 构建 → 产物/测试/追溯校验 → `git commit & push`；任一校验失败即回滚本次写入，不提交推送。白名单在 `config/ima-whitelist.json`（默认拒绝、拒绝优先、按文件夹递归放行），`idDirectory` 保存文件夹与文档的 ID 对照表；要增删放行范围直接告诉 WorkBuddy 即可。
+
+## 四、常用校验命令
 
 | 命令 | 作用 |
 |---|---|
@@ -61,7 +71,7 @@ git push -u origin main
 | `node scripts/verify.mjs` | 校验部署工作流与构建产物（ERROR 须为 0） |
 | `python3 ../check_personal_blog_site.py docs/个人博客建站方案.md` | 个人博客建站方案自检（ERROR 0 / WARN 0） |
 
-## 四、内容与运维约定
+## 五、内容与运维约定
 
 - 栏目不超过 6 个、标签不超过 30 个；每篇含标题、日期、摘要、正文，正文用 Markdown 源文件。
 - 评论默认审核后展示，并配至少一层反垃圾；统计优先无 Cookie 方案并在隐私政策写明口径。

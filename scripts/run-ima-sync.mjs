@@ -4,7 +4,7 @@
  * 流程：白名单筛选 → 增量落盘 → Hugo 构建 → 产物/测试/追溯校验 → git commit & push。
  * 安全阀：任一校验失败即回滚本次文件写入，不提交、不推送。
  */
-import { existsSync, readFileSync, rmSync, unlinkSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, unlinkSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +20,7 @@ function nowIso() {
 }
 
 function run(cmd, args) {
-  const r = spawnSync(cmd, args, { cwd: ROOT, stdio: 'inherit', shell: process.platform === 'win32' });
+  const r = spawnSync(cmd, args, { cwd: ROOT, stdio: 'inherit', shell: false });
   return r.status === 0;
 }
 
@@ -50,11 +50,16 @@ if (result.written.length === 0) {
   process.exit(0);
 }
 
+const testFiles = readdirSync(resolve(ROOT, 'tests'))
+  .filter((name) => name.endsWith('.test.mjs'))
+  .sort()
+  .map((name) => `tests/${name}`);
+
 const steps = [
-  ['.tools/hugo/hugo.exe', ['--minify', '--source', './src/site', '--destination', resolve(ROOT, 'public')]],
-  ['node', ['scripts/verify.mjs']],
-  ['node', ['--test', 'tests/']],
-  ['node', ['scripts/check-traceability.mjs']],
+  [resolve(ROOT, '.tools/hugo/hugo.exe'), ['--minify', '--source', './src/site', '--destination', resolve(ROOT, 'public')]],
+  [process.execPath, ['scripts/verify.mjs']],
+  [process.execPath, ['--test', ...testFiles]],
+  [process.execPath, ['scripts/check-traceability.mjs']],
 ];
 for (const [cmd, args] of steps) {
   if (!run(cmd, args)) {

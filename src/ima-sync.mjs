@@ -17,9 +17,20 @@ export function slugFor(mediaId) {
   return `ima-${tail || createHash('sha1').update(String(mediaId)).digest('hex').slice(0, 12)}`;
 }
 
+/** 移除 ima 导出的内部图片标签与残缺 HTML 碎片，避免公开站出现失效资源。 */
+export function sanitizeBody(body) {
+  return String(body || '')
+    .replace(/<img\b[^>]*>[\s\S]*?<\/img>/gi, ' ')
+    .replace(/<img\b[^>]*\/?>/gi, ' ')
+    .replace(/<table\b[^>]*>[\s\S]*?(?:<\/table>|$)/gi, ' ')
+    .replace(/^#\s+.+\r?\n+/, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
 /** 正文 SHA-256，用于判断 ima 笔记是否发生实质更新。 */
 export function contentHash(body) {
-  return createHash('sha256').update(String(body || '')).digest('hex');
+  return createHash('sha256').update(sanitizeBody(body)).digest('hex');
 }
 
 function escapeYaml(value) {
@@ -59,12 +70,14 @@ function normalizeDate(doc, fallback) {
 /** 生成 Hugo 文章 Markdown，front matter 带 ima_media_id 与 ima_content_hash 追溯信息。 */
 export function buildPostMarkdown(doc, whitelist = {}, date = '2026-12-29T18:00:00+08:00') {
   const iso = normalizeDate(doc, date);
-  const hash = contentHash(doc.body);
-  const description = escapeYaml(doc.description || summarize(doc.body) || doc.title);
+  const body = sanitizeBody(doc.body);
+  const hash = contentHash(body);
+  const description = escapeYaml(doc.description || summarize(body) || doc.title);
   const tags = tagsFor(doc, whitelist).map((t) => `"${escapeYaml(t)}"`).join(', ');
   return [
     '---',
     `title: "${escapeYaml(doc.title)}"`,
+    `slug: "${slugFor(doc.media_id)}"`,
     `date: ${iso}`,
     `lastmod: ${iso}`,
     `description: "${description}"`,
@@ -75,7 +88,7 @@ export function buildPostMarkdown(doc, whitelist = {}, date = '2026-12-29T18:00:
     `ima_content_hash: "${hash}"`,
     '---',
     '',
-    String(doc.body || '').trim(),
+    body,
     '',
   ].join('\n');
 }
@@ -89,7 +102,7 @@ export function scanPublishedPosts(postsDir) {
     const content = readFileSync(join(postsDir, name), 'utf8');
     const id = content.match(/^ima_media_id:\s*"([^"]+)"/m)?.[1];
     const hash = content.match(/^ima_content_hash:\s*"([^"]+)"/m)?.[1];
-    if (id) found.set(id, { file: join(postsDir, name), hash });
+    if (id) found.set(id, { file: join(postsDir, name), hash, hasSlug: /^slug:\s*"/m.test(content) });
   }
   return found;
 }
@@ -110,7 +123,7 @@ export function planSync(docs, whitelist = {}, postsDir, date = '2026-12-29T18:0
     const hash = contentHash(doc.body);
     const existing = published.get(doc.media_id);
     const file = join(postsDir, `${slugFor(doc.media_id)}.md`);
-    const shouldWrite = !existing || existing.hash !== hash;
+    const shouldWrite = !existing || existing.hash !== hash || !existing.hasSlug;
     const item = {
       media_id: doc.media_id,
       title: doc.title,
@@ -119,7 +132,7 @@ export function planSync(docs, whitelist = {}, postsDir, date = '2026-12-29T18:0
       markdown: shouldWrite ? buildPostMarkdown(doc, whitelist, date) : undefined,
     };
     if (!existing) plan.toCreate.push(item);
-    else if (existing.hash !== hash) plan.toUpdate.push(item);
+    else if (shouldWrite) plan.toUpdate.push(item);
     else plan.toSkip.push(item);
   }
   return { ...plan, rejected: rejected.map((d) => ({ media_id: d.media_id, title: d.title })) };
