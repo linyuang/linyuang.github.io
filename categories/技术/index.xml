@@ -1,131 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>linyuang 的博客</title><link>https://linyuang.github.io/</link><description>个人随笔与技术笔记，正文以 Markdown 源文件保存，支持全文 RSS 订阅。</description><language>zh-cn</language><atom:link href="https://linyuang.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>最大化性能优化</title><link>https://linyuang.github.io/posts/ima-7543596383229967/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543596383229967/</guid><pubDate>Tue, 29 Dec 2026 18:59:33 +0800</pubDate><description>&lt;p&gt;优化的方法：&lt;/p&gt;
-&lt;p&gt;懒加载和代码分割来减少应用的首次加载时间。&lt;/p&gt;
-&lt;p&gt;利用tree-shaking技术剔除未使用的代码。&lt;/p&gt;
-&lt;p&gt;缓存机制加快数据检索速度。&lt;/p&gt;
-&lt;p&gt;合理的时机使用递归或循环。&lt;/p&gt;
-&lt;p&gt;异步操作来解决同步的阻塞。&lt;/p&gt;
-&lt;h3 id="一性能不佳的常见原因"&gt;一、性能不佳的常见原因&lt;/h3&gt;
-&lt;p&gt;重新渲染次数过多：在React等框架中，不必要的重新渲染会拖慢应用程序的运行速度。&lt;/p&gt;
-&lt;p&gt;效率低下的循环和递归函数：进行不必要的计算或遍历大型数据集的循环会降低执行速度。&lt;/p&gt;
-&lt;p&gt;包体过大：如果应用程序一次性加载了过多的JavaScript代码，启动时间就会变长。&lt;/p&gt;
-&lt;p&gt;未优化的API调用：过多的API请求或获取大量不必要的数据都会降低性能。&lt;/p&gt;
-&lt;p&gt;内存泄漏：未能妥善清理事件监听器、变量或引用会导致应用程序逐渐占用越来越多的内存。&lt;/p&gt;
-&lt;h3 id="二递归和循环的选择"&gt;二、递归和循环的选择&lt;/h3&gt;
-&lt;p&gt;当迭代次数多、性能和稳定性的要求高、内存有限制时，应该使用循环；当递归深度小、好控制且递归能使逻辑简单清晰，则应使用递归。&lt;/p&gt;</description><content:encoded><![CDATA[<p>优化的方法：</p>
-<p>懒加载和代码分割来减少应用的首次加载时间。</p>
-<p>利用tree-shaking技术剔除未使用的代码。</p>
-<p>缓存机制加快数据检索速度。</p>
-<p>合理的时机使用递归或循环。</p>
-<p>异步操作来解决同步的阻塞。</p>
-<h3 id="一性能不佳的常见原因">一、性能不佳的常见原因</h3>
-<p>重新渲染次数过多：在React等框架中，不必要的重新渲染会拖慢应用程序的运行速度。</p>
-<p>效率低下的循环和递归函数：进行不必要的计算或遍历大型数据集的循环会降低执行速度。</p>
-<p>包体过大：如果应用程序一次性加载了过多的JavaScript代码，启动时间就会变长。</p>
-<p>未优化的API调用：过多的API请求或获取大量不必要的数据都会降低性能。</p>
-<p>内存泄漏：未能妥善清理事件监听器、变量或引用会导致应用程序逐渐占用越来越多的内存。</p>
-<h3 id="二递归和循环的选择">二、递归和循环的选择</h3>
-<p>当迭代次数多、性能和稳定性的要求高、内存有限制时，应该使用循环；当递归深度小、好控制且递归能使逻辑简单清晰，则应使用递归。</p>
-]]></content:encoded></item><item><title>单元测试</title><link>https://linyuang.github.io/posts/ima-7543597784105882/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543597784105882/</guid><pubDate>Tue, 29 Dec 2026 18:59:33 +0800</pubDate><description>&lt;h2 id="一相关依赖"&gt;一、相关依赖&lt;/h2&gt;
-&lt;p&gt;依赖：vitest&lt;/p&gt;
-&lt;p&gt;npm i -D vitest&lt;/p&gt;
-&lt;p&gt;pnpm add -D vitest&lt;/p&gt;
-&lt;h2 id="二目录与配置"&gt;二、目录与配置&lt;/h2&gt;
-&lt;p&gt;建议单独创立一个.vitest目录储存用例文件，便于统一管理。因为测试用例文件与逻辑文件分开管理，所以开发时需要运行vitest的watch模式，确保更改逻辑后能及时被测试用例发现和验收。&lt;/p&gt;
-&lt;p&gt;{
-&amp;hellip;,
-&amp;ldquo;test&amp;rdquo;: &amp;ldquo;vitest -w&amp;rdquo;
-}&lt;/p&gt;</description><content:encoded><![CDATA[<h2 id="一相关依赖">一、相关依赖</h2>
-<p>依赖：vitest</p>
-<p>npm i -D vitest</p>
-<p>pnpm add -D vitest</p>
-<h2 id="二目录与配置">二、目录与配置</h2>
-<p>建议单独创立一个.vitest目录储存用例文件，便于统一管理。因为测试用例文件与逻辑文件分开管理，所以开发时需要运行vitest的watch模式，确保更改逻辑后能及时被测试用例发现和验收。</p>
-<p>{
-&hellip;,
-&ldquo;test&rdquo;: &ldquo;vitest -w&rdquo;
-}</p>
-]]></content:encoded></item><item><title>安全最佳实践</title><link>https://linyuang.github.io/posts/ima-7543597352092953/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543597352092953/</guid><pubDate>Tue, 29 Dec 2026 18:59:33 +0800</pubDate><description>&lt;h2 id="一三个基本安全目标---cia三元组"&gt;一、三个基本安全目标 - CIA三元组&lt;/h2&gt;
-&lt;p&gt;保密性：确保数据只能被获准查看的人访问。&lt;/p&gt;
-&lt;p&gt;完整性：防止数据被未经授权的人修改。&lt;/p&gt;
-&lt;p&gt;可用性：确保应用程序在需要时能够正常使用且可访问，同时不会因攻击而受到影响。&lt;/p&gt;
-&lt;h3 id="1输入验证"&gt;1、输入验证&lt;/h3&gt;
-&lt;p&gt;两端验证：&lt;/p&gt;
-&lt;p&gt;客户端验证：在浏览器中执行，能立即向用户反馈结果，但无法替代服务器端验证，因为客户端验证可能被绕过。&lt;/p&gt;
-&lt;p&gt;服务器端验证：这是主要的防护措施，它能确保数据在被服务器处理之前符合预期标准。&lt;/p&gt;
-&lt;p&gt;最佳实践：&lt;/p&gt;
-&lt;p&gt;白名单验证：仅允许已知安全的特定输入，例如符合规范的电子邮件地址格式或被允许使用的特定字符。&lt;/p&gt;
-&lt;p&gt;使用正则表达式：正则表达式可用于定义合法的输入格式，确保数据符合要求的形式。&lt;/p&gt;
-&lt;p&gt;限制输入长度：通过限定输入长度，可以防止缓冲区溢出攻击，也能避免过长的输入导致应用程序崩溃。&lt;/p&gt;
-&lt;p&gt;function validateEmail(email: string): boolean {
-const emailRegex = /^[^\s@]+@[^\s@]+.[^\s@]+$/;
-return emailRegex.test(email);
-}&lt;/p&gt;
-&lt;p&gt;if (!validateEmail(userInputEmail)) {
-throw new Error(&amp;ldquo;Invalid email format.&amp;rdquo;);
-}&lt;/p&gt;
-&lt;h3 id="2数据清洗"&gt;2、数据清洗&lt;/h3&gt;
-&lt;p&gt;数据清洗是指对用户输入的内容进行清理或过滤，以去除其中可能有害的元素，比如HTML中的脚本标签。常用于处理XSS攻击，比如，DOMPurify依赖。&lt;/p&gt;
-&lt;h3 id="3安全编码技术"&gt;3、安全编码技术&lt;/h3&gt;
-&lt;p&gt;安全编码实践：&lt;/p&gt;
-&lt;p&gt;避免使用eval()函数：eval()函数会将字符串作为代码执行，这可能被利用来运行恶意代码。应避免使用该函数，或仅将其用于经过验证的安全输入。&lt;/p&gt;
-&lt;p&gt;使用TypeScript的类型系统：利用TypeScript的强类型特性来减少错误并防止与类型相关的漏洞。例如，使用具体的类型而非“any”类型，以避免出现意外值的情况。&lt;/p&gt;
-&lt;p&gt;设置安全的默认值：为所有配置选项设定安全的默认值，例如使用HTTPS进行网络通信，并要求使用强密码进行身份验证。&lt;/p&gt;
-&lt;p&gt;谨慎处理敏感数据：避免记录密码或令牌等敏感信息。&lt;/p&gt;
-&lt;p&gt;使用参数化查询：在与数据库交互时，务必使用参数化查询以防止SQL注入攻击。&lt;/p&gt;
-&lt;h3 id="4以安全性为考量进行错误处理"&gt;4、以安全性为考量进行错误处理&lt;/h3&gt;
-&lt;p&gt;错误处理实践：&lt;/p&gt;
-&lt;p&gt;通用错误处理方式：始终显示对用户友好的信息，避免透露内部细节。切勿直接向用户展示堆栈跟踪信息或数据库错误内容。&lt;/p&gt;
-&lt;p&gt;安全地记录错误：将错误记录保存在只有授权人员才能访问的安全位置，避免记录敏感数据。&lt;/p&gt;
-&lt;p&gt;优雅降级：确保在出现错误时，应用程序仍能在有限功能下继续运行，同时避免敏感数据泄露。&lt;/p&gt;
-&lt;p&gt;try {
-// Code that might throw an error
-} catch (error) {
-console.error(&amp;ldquo;An error occurred. Please try again later.&amp;rdquo;); // User-friendly message
-logError(error); // Detailed logging in a secure location
-}&lt;/p&gt;</description><content:encoded><![CDATA[<h2 id="一三个基本安全目标---cia三元组">一、三个基本安全目标 - CIA三元组</h2>
-<p>保密性：确保数据只能被获准查看的人访问。</p>
-<p>完整性：防止数据被未经授权的人修改。</p>
-<p>可用性：确保应用程序在需要时能够正常使用且可访问，同时不会因攻击而受到影响。</p>
-<h3 id="1输入验证">1、输入验证</h3>
-<p>两端验证：</p>
-<p>客户端验证：在浏览器中执行，能立即向用户反馈结果，但无法替代服务器端验证，因为客户端验证可能被绕过。</p>
-<p>服务器端验证：这是主要的防护措施，它能确保数据在被服务器处理之前符合预期标准。</p>
-<p>最佳实践：</p>
-<p>白名单验证：仅允许已知安全的特定输入，例如符合规范的电子邮件地址格式或被允许使用的特定字符。</p>
-<p>使用正则表达式：正则表达式可用于定义合法的输入格式，确保数据符合要求的形式。</p>
-<p>限制输入长度：通过限定输入长度，可以防止缓冲区溢出攻击，也能避免过长的输入导致应用程序崩溃。</p>
-<p>function validateEmail(email: string): boolean {
-const emailRegex = /^[^\s@]+@[^\s@]+.[^\s@]+$/;
-return emailRegex.test(email);
-}</p>
-<p>if (!validateEmail(userInputEmail)) {
-throw new Error(&ldquo;Invalid email format.&rdquo;);
-}</p>
-<h3 id="2数据清洗">2、数据清洗</h3>
-<p>数据清洗是指对用户输入的内容进行清理或过滤，以去除其中可能有害的元素，比如HTML中的脚本标签。常用于处理XSS攻击，比如，DOMPurify依赖。</p>
-<h3 id="3安全编码技术">3、安全编码技术</h3>
-<p>安全编码实践：</p>
-<p>避免使用eval()函数：eval()函数会将字符串作为代码执行，这可能被利用来运行恶意代码。应避免使用该函数，或仅将其用于经过验证的安全输入。</p>
-<p>使用TypeScript的类型系统：利用TypeScript的强类型特性来减少错误并防止与类型相关的漏洞。例如，使用具体的类型而非“any”类型，以避免出现意外值的情况。</p>
-<p>设置安全的默认值：为所有配置选项设定安全的默认值，例如使用HTTPS进行网络通信，并要求使用强密码进行身份验证。</p>
-<p>谨慎处理敏感数据：避免记录密码或令牌等敏感信息。</p>
-<p>使用参数化查询：在与数据库交互时，务必使用参数化查询以防止SQL注入攻击。</p>
-<h3 id="4以安全性为考量进行错误处理">4、以安全性为考量进行错误处理</h3>
-<p>错误处理实践：</p>
-<p>通用错误处理方式：始终显示对用户友好的信息，避免透露内部细节。切勿直接向用户展示堆栈跟踪信息或数据库错误内容。</p>
-<p>安全地记录错误：将错误记录保存在只有授权人员才能访问的安全位置，避免记录敏感数据。</p>
-<p>优雅降级：确保在出现错误时，应用程序仍能在有限功能下继续运行，同时避免敏感数据泄露。</p>
-<p>try {
-// Code that might throw an error
-} catch (error) {
-console.error(&ldquo;An error occurred. Please try again later.&rdquo;); // User-friendly message
-logError(error); // Detailed logging in a secure location
-}</p>
-<h3 id="5管理敏感数据">5、管理敏感数据</h3>
-<p>关键措施：</p>
-<p>在存储用户密码时，应始终对其进行哈希处理（例如使用bcrypt算法），而不要以明文形式保存。</p>
-<p>在数据传输过程中，使用HTTPS确保数据在客户端与服务器之间传输时处于加密状态。</p>
-]]></content:encoded></item><item><title>eslint</title><link>https://linyuang.github.io/posts/ima-7543598073511963/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543598073511963/</guid><pubDate>Tue, 29 Dec 2026 18:59:33 +0800</pubDate><description>&lt;p&gt;用于检测代码编写和格式化问题。&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>linyuang 的博客</title><link>https://linyuang.github.io/</link><description>个人随笔与技术笔记，正文以 Markdown 源文件保存，支持全文 RSS 订阅。</description><language>zh-cn</language><atom:link href="https://linyuang.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>eslint</title><link>https://linyuang.github.io/posts/ima-7543598073511963/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543598073511963/</guid><pubDate>Tue, 29 Dec 2026 23:02:13 +0800</pubDate><description>&lt;p&gt;用于检测代码编写和格式化问题。&lt;/p&gt;
 &lt;h3 id="1准备"&gt;1、准备&lt;/h3&gt;
 &lt;p&gt;安装相关依赖：&lt;/p&gt;
 &lt;p&gt;eslint&lt;/p&gt;
@@ -309,6 +182,133 @@ rules: {
 &hellip;prettier,
 },
 ]);</p>
+]]></content:encoded></item><item><title>最大化性能优化</title><link>https://linyuang.github.io/posts/ima-7543596383229967/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543596383229967/</guid><pubDate>Tue, 29 Dec 2026 18:59:33 +0800</pubDate><description>&lt;p&gt;优化的方法：&lt;/p&gt;
+&lt;p&gt;懒加载和代码分割来减少应用的首次加载时间。&lt;/p&gt;
+&lt;p&gt;利用tree-shaking技术剔除未使用的代码。&lt;/p&gt;
+&lt;p&gt;缓存机制加快数据检索速度。&lt;/p&gt;
+&lt;p&gt;合理的时机使用递归或循环。&lt;/p&gt;
+&lt;p&gt;异步操作来解决同步的阻塞。&lt;/p&gt;
+&lt;h3 id="一性能不佳的常见原因"&gt;一、性能不佳的常见原因&lt;/h3&gt;
+&lt;p&gt;重新渲染次数过多：在React等框架中，不必要的重新渲染会拖慢应用程序的运行速度。&lt;/p&gt;
+&lt;p&gt;效率低下的循环和递归函数：进行不必要的计算或遍历大型数据集的循环会降低执行速度。&lt;/p&gt;
+&lt;p&gt;包体过大：如果应用程序一次性加载了过多的JavaScript代码，启动时间就会变长。&lt;/p&gt;
+&lt;p&gt;未优化的API调用：过多的API请求或获取大量不必要的数据都会降低性能。&lt;/p&gt;
+&lt;p&gt;内存泄漏：未能妥善清理事件监听器、变量或引用会导致应用程序逐渐占用越来越多的内存。&lt;/p&gt;
+&lt;h3 id="二递归和循环的选择"&gt;二、递归和循环的选择&lt;/h3&gt;
+&lt;p&gt;当迭代次数多、性能和稳定性的要求高、内存有限制时，应该使用循环；当递归深度小、好控制且递归能使逻辑简单清晰，则应使用递归。&lt;/p&gt;</description><content:encoded><![CDATA[<p>优化的方法：</p>
+<p>懒加载和代码分割来减少应用的首次加载时间。</p>
+<p>利用tree-shaking技术剔除未使用的代码。</p>
+<p>缓存机制加快数据检索速度。</p>
+<p>合理的时机使用递归或循环。</p>
+<p>异步操作来解决同步的阻塞。</p>
+<h3 id="一性能不佳的常见原因">一、性能不佳的常见原因</h3>
+<p>重新渲染次数过多：在React等框架中，不必要的重新渲染会拖慢应用程序的运行速度。</p>
+<p>效率低下的循环和递归函数：进行不必要的计算或遍历大型数据集的循环会降低执行速度。</p>
+<p>包体过大：如果应用程序一次性加载了过多的JavaScript代码，启动时间就会变长。</p>
+<p>未优化的API调用：过多的API请求或获取大量不必要的数据都会降低性能。</p>
+<p>内存泄漏：未能妥善清理事件监听器、变量或引用会导致应用程序逐渐占用越来越多的内存。</p>
+<h3 id="二递归和循环的选择">二、递归和循环的选择</h3>
+<p>当迭代次数多、性能和稳定性的要求高、内存有限制时，应该使用循环；当递归深度小、好控制且递归能使逻辑简单清晰，则应使用递归。</p>
+]]></content:encoded></item><item><title>单元测试</title><link>https://linyuang.github.io/posts/ima-7543597784105882/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543597784105882/</guid><pubDate>Tue, 29 Dec 2026 18:59:33 +0800</pubDate><description>&lt;h2 id="一相关依赖"&gt;一、相关依赖&lt;/h2&gt;
+&lt;p&gt;依赖：vitest&lt;/p&gt;
+&lt;p&gt;npm i -D vitest&lt;/p&gt;
+&lt;p&gt;pnpm add -D vitest&lt;/p&gt;
+&lt;h2 id="二目录与配置"&gt;二、目录与配置&lt;/h2&gt;
+&lt;p&gt;建议单独创立一个.vitest目录储存用例文件，便于统一管理。因为测试用例文件与逻辑文件分开管理，所以开发时需要运行vitest的watch模式，确保更改逻辑后能及时被测试用例发现和验收。&lt;/p&gt;
+&lt;p&gt;{
+&amp;hellip;,
+&amp;ldquo;test&amp;rdquo;: &amp;ldquo;vitest -w&amp;rdquo;
+}&lt;/p&gt;</description><content:encoded><![CDATA[<h2 id="一相关依赖">一、相关依赖</h2>
+<p>依赖：vitest</p>
+<p>npm i -D vitest</p>
+<p>pnpm add -D vitest</p>
+<h2 id="二目录与配置">二、目录与配置</h2>
+<p>建议单独创立一个.vitest目录储存用例文件，便于统一管理。因为测试用例文件与逻辑文件分开管理，所以开发时需要运行vitest的watch模式，确保更改逻辑后能及时被测试用例发现和验收。</p>
+<p>{
+&hellip;,
+&ldquo;test&rdquo;: &ldquo;vitest -w&rdquo;
+}</p>
+]]></content:encoded></item><item><title>安全最佳实践</title><link>https://linyuang.github.io/posts/ima-7543597352092953/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543597352092953/</guid><pubDate>Tue, 29 Dec 2026 18:59:33 +0800</pubDate><description>&lt;h2 id="一三个基本安全目标---cia三元组"&gt;一、三个基本安全目标 - CIA三元组&lt;/h2&gt;
+&lt;p&gt;保密性：确保数据只能被获准查看的人访问。&lt;/p&gt;
+&lt;p&gt;完整性：防止数据被未经授权的人修改。&lt;/p&gt;
+&lt;p&gt;可用性：确保应用程序在需要时能够正常使用且可访问，同时不会因攻击而受到影响。&lt;/p&gt;
+&lt;h3 id="1输入验证"&gt;1、输入验证&lt;/h3&gt;
+&lt;p&gt;两端验证：&lt;/p&gt;
+&lt;p&gt;客户端验证：在浏览器中执行，能立即向用户反馈结果，但无法替代服务器端验证，因为客户端验证可能被绕过。&lt;/p&gt;
+&lt;p&gt;服务器端验证：这是主要的防护措施，它能确保数据在被服务器处理之前符合预期标准。&lt;/p&gt;
+&lt;p&gt;最佳实践：&lt;/p&gt;
+&lt;p&gt;白名单验证：仅允许已知安全的特定输入，例如符合规范的电子邮件地址格式或被允许使用的特定字符。&lt;/p&gt;
+&lt;p&gt;使用正则表达式：正则表达式可用于定义合法的输入格式，确保数据符合要求的形式。&lt;/p&gt;
+&lt;p&gt;限制输入长度：通过限定输入长度，可以防止缓冲区溢出攻击，也能避免过长的输入导致应用程序崩溃。&lt;/p&gt;
+&lt;p&gt;function validateEmail(email: string): boolean {
+const emailRegex = /^[^\s@]+@[^\s@]+.[^\s@]+$/;
+return emailRegex.test(email);
+}&lt;/p&gt;
+&lt;p&gt;if (!validateEmail(userInputEmail)) {
+throw new Error(&amp;ldquo;Invalid email format.&amp;rdquo;);
+}&lt;/p&gt;
+&lt;h3 id="2数据清洗"&gt;2、数据清洗&lt;/h3&gt;
+&lt;p&gt;数据清洗是指对用户输入的内容进行清理或过滤，以去除其中可能有害的元素，比如HTML中的脚本标签。常用于处理XSS攻击，比如，DOMPurify依赖。&lt;/p&gt;
+&lt;h3 id="3安全编码技术"&gt;3、安全编码技术&lt;/h3&gt;
+&lt;p&gt;安全编码实践：&lt;/p&gt;
+&lt;p&gt;避免使用eval()函数：eval()函数会将字符串作为代码执行，这可能被利用来运行恶意代码。应避免使用该函数，或仅将其用于经过验证的安全输入。&lt;/p&gt;
+&lt;p&gt;使用TypeScript的类型系统：利用TypeScript的强类型特性来减少错误并防止与类型相关的漏洞。例如，使用具体的类型而非“any”类型，以避免出现意外值的情况。&lt;/p&gt;
+&lt;p&gt;设置安全的默认值：为所有配置选项设定安全的默认值，例如使用HTTPS进行网络通信，并要求使用强密码进行身份验证。&lt;/p&gt;
+&lt;p&gt;谨慎处理敏感数据：避免记录密码或令牌等敏感信息。&lt;/p&gt;
+&lt;p&gt;使用参数化查询：在与数据库交互时，务必使用参数化查询以防止SQL注入攻击。&lt;/p&gt;
+&lt;h3 id="4以安全性为考量进行错误处理"&gt;4、以安全性为考量进行错误处理&lt;/h3&gt;
+&lt;p&gt;错误处理实践：&lt;/p&gt;
+&lt;p&gt;通用错误处理方式：始终显示对用户友好的信息，避免透露内部细节。切勿直接向用户展示堆栈跟踪信息或数据库错误内容。&lt;/p&gt;
+&lt;p&gt;安全地记录错误：将错误记录保存在只有授权人员才能访问的安全位置，避免记录敏感数据。&lt;/p&gt;
+&lt;p&gt;优雅降级：确保在出现错误时，应用程序仍能在有限功能下继续运行，同时避免敏感数据泄露。&lt;/p&gt;
+&lt;p&gt;try {
+// Code that might throw an error
+} catch (error) {
+console.error(&amp;ldquo;An error occurred. Please try again later.&amp;rdquo;); // User-friendly message
+logError(error); // Detailed logging in a secure location
+}&lt;/p&gt;</description><content:encoded><![CDATA[<h2 id="一三个基本安全目标---cia三元组">一、三个基本安全目标 - CIA三元组</h2>
+<p>保密性：确保数据只能被获准查看的人访问。</p>
+<p>完整性：防止数据被未经授权的人修改。</p>
+<p>可用性：确保应用程序在需要时能够正常使用且可访问，同时不会因攻击而受到影响。</p>
+<h3 id="1输入验证">1、输入验证</h3>
+<p>两端验证：</p>
+<p>客户端验证：在浏览器中执行，能立即向用户反馈结果，但无法替代服务器端验证，因为客户端验证可能被绕过。</p>
+<p>服务器端验证：这是主要的防护措施，它能确保数据在被服务器处理之前符合预期标准。</p>
+<p>最佳实践：</p>
+<p>白名单验证：仅允许已知安全的特定输入，例如符合规范的电子邮件地址格式或被允许使用的特定字符。</p>
+<p>使用正则表达式：正则表达式可用于定义合法的输入格式，确保数据符合要求的形式。</p>
+<p>限制输入长度：通过限定输入长度，可以防止缓冲区溢出攻击，也能避免过长的输入导致应用程序崩溃。</p>
+<p>function validateEmail(email: string): boolean {
+const emailRegex = /^[^\s@]+@[^\s@]+.[^\s@]+$/;
+return emailRegex.test(email);
+}</p>
+<p>if (!validateEmail(userInputEmail)) {
+throw new Error(&ldquo;Invalid email format.&rdquo;);
+}</p>
+<h3 id="2数据清洗">2、数据清洗</h3>
+<p>数据清洗是指对用户输入的内容进行清理或过滤，以去除其中可能有害的元素，比如HTML中的脚本标签。常用于处理XSS攻击，比如，DOMPurify依赖。</p>
+<h3 id="3安全编码技术">3、安全编码技术</h3>
+<p>安全编码实践：</p>
+<p>避免使用eval()函数：eval()函数会将字符串作为代码执行，这可能被利用来运行恶意代码。应避免使用该函数，或仅将其用于经过验证的安全输入。</p>
+<p>使用TypeScript的类型系统：利用TypeScript的强类型特性来减少错误并防止与类型相关的漏洞。例如，使用具体的类型而非“any”类型，以避免出现意外值的情况。</p>
+<p>设置安全的默认值：为所有配置选项设定安全的默认值，例如使用HTTPS进行网络通信，并要求使用强密码进行身份验证。</p>
+<p>谨慎处理敏感数据：避免记录密码或令牌等敏感信息。</p>
+<p>使用参数化查询：在与数据库交互时，务必使用参数化查询以防止SQL注入攻击。</p>
+<h3 id="4以安全性为考量进行错误处理">4、以安全性为考量进行错误处理</h3>
+<p>错误处理实践：</p>
+<p>通用错误处理方式：始终显示对用户友好的信息，避免透露内部细节。切勿直接向用户展示堆栈跟踪信息或数据库错误内容。</p>
+<p>安全地记录错误：将错误记录保存在只有授权人员才能访问的安全位置，避免记录敏感数据。</p>
+<p>优雅降级：确保在出现错误时，应用程序仍能在有限功能下继续运行，同时避免敏感数据泄露。</p>
+<p>try {
+// Code that might throw an error
+} catch (error) {
+console.error(&ldquo;An error occurred. Please try again later.&rdquo;); // User-friendly message
+logError(error); // Detailed logging in a secure location
+}</p>
+<h3 id="5管理敏感数据">5、管理敏感数据</h3>
+<p>关键措施：</p>
+<p>在存储用户密码时，应始终对其进行哈希处理（例如使用bcrypt算法），而不要以明文形式保存。</p>
+<p>在数据传输过程中，使用HTTPS确保数据在客户端与服务器之间传输时处于加密状态。</p>
 ]]></content:encoded></item><item><title>2026.12.12</title><link>https://linyuang.github.io/posts/ima-7543601181493822/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543601181493822/</guid><pubDate>Sat, 12 Dec 2026 10:00:00 +0800</pubDate><description>&lt;h2 id="一react实战"&gt;一、React实战&lt;/h2&gt;
 &lt;h3 id="1eslint检查"&gt;1、eslint检查&lt;/h3&gt;
 &lt;p&gt;1）路由组件导出检测：react-refresh/only-export-components&lt;/p&gt;
