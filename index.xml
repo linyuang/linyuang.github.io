@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>linyuang 的博客</title><link>https://linyuang.github.io/</link><description>个人随笔与技术笔记，正文以 Markdown 源文件保存，支持全文 RSS 订阅。</description><language>zh-cn</language><atom:link href="https://linyuang.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>最大化性能优化</title><link>https://linyuang.github.io/posts/%E6%9C%80%E5%A4%A7%E5%8C%96%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/</link><guid isPermaLink="true">https://linyuang.github.io/posts/%E6%9C%80%E5%A4%A7%E5%8C%96%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/</guid><pubDate>Tue, 29 Dec 2026 18:57:19 +0800</pubDate><description>&lt;p&gt;优化的方法：&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>linyuang 的博客</title><link>https://linyuang.github.io/</link><description>个人随笔与技术笔记，正文以 Markdown 源文件保存，支持全文 RSS 订阅。</description><language>zh-cn</language><atom:link href="https://linyuang.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>最大化性能优化</title><link>https://linyuang.github.io/posts/ima-7543596383229967/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543596383229967/</guid><pubDate>Tue, 29 Dec 2026 18:59:33 +0800</pubDate><description>&lt;p&gt;优化的方法：&lt;/p&gt;
 &lt;p&gt;懒加载和代码分割来减少应用的首次加载时间。&lt;/p&gt;
 &lt;p&gt;利用tree-shaking技术剔除未使用的代码。&lt;/p&gt;
 &lt;p&gt;缓存机制加快数据检索速度。&lt;/p&gt;
@@ -25,7 +25,7 @@
 <p>内存泄漏：未能妥善清理事件监听器、变量或引用会导致应用程序逐渐占用越来越多的内存。</p>
 <h3 id="二递归和循环的选择">二、递归和循环的选择</h3>
 <p>当迭代次数多、性能和稳定性的要求高、内存有限制时，应该使用循环；当递归深度小、好控制且递归能使逻辑简单清晰，则应使用递归。</p>
-]]></content:encoded></item><item><title>单元测试</title><link>https://linyuang.github.io/posts/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95/</link><guid isPermaLink="true">https://linyuang.github.io/posts/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95/</guid><pubDate>Tue, 29 Dec 2026 18:57:19 +0800</pubDate><description>&lt;h2 id="一相关依赖"&gt;一、相关依赖&lt;/h2&gt;
+]]></content:encoded></item><item><title>单元测试</title><link>https://linyuang.github.io/posts/ima-7543597784105882/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543597784105882/</guid><pubDate>Tue, 29 Dec 2026 18:59:33 +0800</pubDate><description>&lt;h2 id="一相关依赖"&gt;一、相关依赖&lt;/h2&gt;
 &lt;p&gt;依赖：vitest&lt;/p&gt;
 &lt;p&gt;npm i -D vitest&lt;/p&gt;
 &lt;p&gt;pnpm add -D vitest&lt;/p&gt;
@@ -44,7 +44,7 @@
 &hellip;,
 &ldquo;test&rdquo;: &ldquo;vitest -w&rdquo;
 }</p>
-]]></content:encoded></item><item><title>安全最佳实践</title><link>https://linyuang.github.io/posts/%E5%AE%89%E5%85%A8%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/</link><guid isPermaLink="true">https://linyuang.github.io/posts/%E5%AE%89%E5%85%A8%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/</guid><pubDate>Tue, 29 Dec 2026 18:57:19 +0800</pubDate><description>&lt;h2 id="一三个基本安全目标---cia三元组"&gt;一、三个基本安全目标 - CIA三元组&lt;/h2&gt;
+]]></content:encoded></item><item><title>安全最佳实践</title><link>https://linyuang.github.io/posts/ima-7543597352092953/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543597352092953/</guid><pubDate>Tue, 29 Dec 2026 18:59:33 +0800</pubDate><description>&lt;h2 id="一三个基本安全目标---cia三元组"&gt;一、三个基本安全目标 - CIA三元组&lt;/h2&gt;
 &lt;p&gt;保密性：确保数据只能被获准查看的人访问。&lt;/p&gt;
 &lt;p&gt;完整性：防止数据被未经授权的人修改。&lt;/p&gt;
 &lt;p&gt;可用性：确保应用程序在需要时能够正常使用且可访问，同时不会因攻击而受到影响。&lt;/p&gt;
@@ -125,7 +125,7 @@ logError(error); // Detailed logging in a secure location
 <p>关键措施：</p>
 <p>在存储用户密码时，应始终对其进行哈希处理（例如使用bcrypt算法），而不要以明文形式保存。</p>
 <p>在数据传输过程中，使用HTTPS确保数据在客户端与服务器之间传输时处于加密状态。</p>
-]]></content:encoded></item><item><title>eslint</title><link>https://linyuang.github.io/posts/eslint/</link><guid isPermaLink="true">https://linyuang.github.io/posts/eslint/</guid><pubDate>Tue, 29 Dec 2026 18:57:19 +0800</pubDate><description>&lt;p&gt;用于检测代码编写和格式化问题。&lt;/p&gt;
+]]></content:encoded></item><item><title>eslint</title><link>https://linyuang.github.io/posts/ima-7543598073511963/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543598073511963/</guid><pubDate>Tue, 29 Dec 2026 18:59:33 +0800</pubDate><description>&lt;p&gt;用于检测代码编写和格式化问题。&lt;/p&gt;
 &lt;h3 id="1准备"&gt;1、准备&lt;/h3&gt;
 &lt;p&gt;安装相关依赖：&lt;/p&gt;
 &lt;p&gt;eslint&lt;/p&gt;
@@ -344,7 +344,7 @@ rules: {
 </content:encoded></item><item><title>订阅</title><link>https://linyuang.github.io/subscribe/</link><guid isPermaLink="true">https://linyuang.github.io/subscribe/</guid><pubDate>Sun, 27 Dec 2026 10:00:00 +0800</pubDate><description>&lt;p&gt;本站提供全文 RSS 订阅，地址是站点根目录下的 &lt;code&gt;index.xml&lt;/code&gt;。&lt;/p&gt;
 &lt;p&gt;把该地址加入任意 RSS 阅读器即可收到新文章全文。本站不设置站外引导入口。&lt;/p&gt;</description><content:encoded><![CDATA[<p>本站提供全文 RSS 订阅，地址是站点根目录下的 <code>index.xml</code>。</p>
 <p>把该地址加入任意 RSS 阅读器即可收到新文章全文。本站不设置站外引导入口。</p>
-]]></content:encoded></item><item><title>2026.12.12</title><link>https://linyuang.github.io/posts/2026.12.12/</link><guid isPermaLink="true">https://linyuang.github.io/posts/2026.12.12/</guid><pubDate>Sat, 12 Dec 2026 10:00:00 +0800</pubDate><description>&lt;h2 id="一react实战"&gt;一、React实战&lt;/h2&gt;
+]]></content:encoded></item><item><title>2026.12.12</title><link>https://linyuang.github.io/posts/ima-7543601181493822/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543601181493822/</guid><pubDate>Sat, 12 Dec 2026 10:00:00 +0800</pubDate><description>&lt;h2 id="一react实战"&gt;一、React实战&lt;/h2&gt;
 &lt;h3 id="1eslint检查"&gt;1、eslint检查&lt;/h3&gt;
 &lt;p&gt;1）路由组件导出检测：react-refresh/only-export-components&lt;/p&gt;
 &lt;p&gt;此eslint检测，要求组件只能有一个导出，但有时我们为了逻辑内聚，会让路由配置也写在组件中导出，就通不过这个检测。示例：&lt;/p&gt;
