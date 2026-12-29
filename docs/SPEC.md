@@ -14,6 +14,7 @@
 | `FR-02` | 输出全文 RSS、sitemap 与 canonical | 存在 `index.xml`（含全文内容）、`sitemap.xml`（含页面 URL），文章页含指向主域的 canonical |
 | `FR-03` | 展示合规可自动校验 | 检出二维码、外部联系方式、第三方水印与站外引流；商业内容须显式标注「含商业合作」 |
 | `FR-04` | GitHub Pages 自动部署工作流 | 推送 main 触发 Hugo 构建并发布 `public` 至 `gh-pages`，使用内置 token，不硬编码密钥 |
+| `FR-05` | 按白名单从 ima 学习目录增量同步文章 | 默认拒绝；支持按文件夹与单篇放行、显式排除优先；过滤占位草稿与过短正文 |
 
 ## 2. 非目标（OUT）
 
@@ -31,6 +32,7 @@
 | `DEC-01` | 选用 Hugo 而非 Hexo：单二进制、构建快、RSS/sitemap 内置 | `tests/site-output.test.mjs` |
 | `DEC-02` | Markdown 与图片分离、源文件进 Git；评论与统计默认外接 | `tests/compliance.test.mjs` |
 | `DEC-03` | 阶段一使用 GitHub Pages 平台域名 `linyuang.github.io` 零成本上线，保留后续切换自有域名的能力 | `tests/domain-config.test.mjs` |
+| `DEC-04` | ima 白名单采用「默认拒绝 + 拒绝优先 + 文件夹/单篇双轨」配置化策略 | `tests/ima-whitelist.test.mjs` |
 
 ## 4. 追溯关系
 

@@ -27,6 +27,11 @@
 - 对应：`FR-04`
 - 验证：测试先 RED，实现后 GREEN；提交 `feat(ci): ... | ... [FR-04]`
 
+### T06：循环 4 — ima 白名单筛选器
+- 文件：`tests/ima-whitelist.test.mjs`、`src/ima-whitelist.mjs`、`config/ima-whitelist.json`
+- 对应：`FR-05`、`DEC-04`
+- 验证：测试先 RED，实现后 GREEN；提交 `feat(ima): ... | ... [FR-05][DEC-04]`
+
 ## 阶段 3：评审与收尾
 
 ### T05：三段式评审与合并

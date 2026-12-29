@@ -12,6 +12,7 @@
 | `FR-02` | 全文 RSS、sitemap 与 canonical | `tests/site-output.test.mjs` | `src/verify-site.mjs` |
 | `FR-03` | 展示合规自动校验 | `tests/compliance.test.mjs` | `src/verify-site.mjs` |
 | `FR-04` | GitHub Pages 部署工作流 | `tests/deploy-workflow.test.mjs` | `src/verify-workflow.mjs` |
+| `FR-05` | ima 白名单增量同步筛选 | `tests/ima-whitelist.test.mjs` | `src/ima-whitelist.mjs` |
 
 ## 2. 架构决策追溯（DEC → ADR → 测试 → 代码）
 
@@ -20,6 +21,7 @@
 | `DEC-01` | Hugo 而非 Hexo，内置 RSS/sitemap | `tests/site-output.test.mjs` | `src/verify-site.mjs`、`docs/ADR/DEC-01.md` |
 | `DEC-02` | Markdown 与图片分离、评论统计外接 | `tests/compliance.test.mjs` | `src/verify-site.mjs`、`docs/ADR/DEC-02.md` |
 | `DEC-03` | 阶段一用平台域名，baseURL 单一事实源 | `tests/domain-config.test.mjs` | `src/verify-site.mjs`、`docs/ADR/DEC-03.md` |
+| `DEC-04` | ima 白名单默认拒绝、拒绝优先、文件夹/单篇双轨 | `tests/ima-whitelist.test.mjs` | `src/ima-whitelist.mjs`、`docs/ADR/DEC-04.md` |
 
 ## 3. 反向溯源方法
 

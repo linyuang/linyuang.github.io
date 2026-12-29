@@ -16,6 +16,8 @@ src/verify-site.mjs          # 产物完整性与展示合规校验器
 src/verify-workflow.mjs      # 部署工作流校验器
 tests/                       # 绑定 FR-xx 的 TDD 测试
 scripts/verify.mjs           # 本地与 CI 共用的产物校验入口
+src/ima-whitelist.mjs        # ima 白名单筛选器（FR-05 / DEC-04）
+config/ima-whitelist.json    # ima 同步白名单，默认拒绝
 docs/                        # SPEC / ADR / 追溯矩阵 / 设计 / 计划 / 建站方案
 ```
 
@@ -66,6 +68,7 @@ git push -u origin main
 - 站内不放二维码、外部联系方式与第三方水印；订阅走站内全文 RSS。
 - 备份三份：Markdown 源文件进 Git、站点快照、图片独立存放，至少一份异地；每季度做一次恢复演练。
 - 阶段一托管与域名均 0 元/年；后续切自有域名约 30–100 元/年；境外托管不承诺国内访问速度。
+- ima 同步默认拒绝，仅放行 `config/ima-whitelist.json` 中 `allowedFolderIds` / `allowedMediaIds` 命中的文档；`denied*` 优先级最高，占位草稿与过短正文自动跳过。
 
 ## 开发规范
 

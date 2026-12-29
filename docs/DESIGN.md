@@ -17,6 +17,7 @@
 
 - `verifySite(publicDir, { baseURL })` → `{ ok, errors, pages }`：校验构建产物的页面、全文 RSS、sitemap、canonical 与展示合规（FR-01 / FR-02 / FR-03）。
 - `readBaseURLFromHugoConfig(configPath)` → `string`：从 `hugo.toml` 读取主域，避免校验脚本与站点配置两处不一致（DEC-03）。
+- `filterByWhitelist(items, whitelist)` / `isPublishable(doc, whitelist)` / `selectDocuments(items, whitelist)`：按 `config/ima-whitelist.json` 做默认拒绝、拒绝优先的文件夹/单篇筛选与占位草稿过滤（FR-05 / DEC-04）。
 - `verifyWorkflow(workflowPath)` → `{ ok, errors }`：校验部署工作流的触发、构建、发布与密钥安全（FR-04）。
 
 ## 4. 架构（立项后补充）
@@ -38,6 +39,7 @@ public/ ──► scripts/verify.mjs ──► peaceiris/actions-gh-pages ──
 | 2 | FR-03 / DEC-02：展示合规与商业标注 | `tests/compliance.test.mjs` |
 | 3 | FR-04：GitHub Pages 部署工作流 | `tests/deploy-workflow.test.mjs` |
 | 4 | FR-02 / DEC-03：baseURL 单一事实源与平台域名 | `tests/domain-config.test.mjs` |
+| 5 | FR-05 / DEC-04：ima 文件夹与单篇白名单筛选 | `tests/ima-whitelist.test.mjs` |
 
 ## 6. 已知限制
 
