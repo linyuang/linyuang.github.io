@@ -32,6 +32,11 @@
 - 对应：`FR-05`、`DEC-04`
 - 验证：测试先 RED，实现后 GREEN；提交 `feat(ima): ... | ... [FR-05][DEC-04]`
 
+### T07：循环 5 — ima 文章增量生成与自动推送
+- 文件：`tests/ima-sync.test.mjs`、`src/ima-sync.mjs`、`scripts/run-ima-sync.mjs`
+- 对应：`FR-06`、`FR-05`、`DEC-04`
+- 验证：测试先 RED，实现后 GREEN；提交 `feat(ima): ... | ... [FR-06][FR-05][DEC-04]`
+
 ## 阶段 3：评审与收尾
 
 ### T05：三段式评审与合并

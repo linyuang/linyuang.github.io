@@ -3,6 +3,7 @@
 /src/site/public/
 /resources/
 /.tools/
+/.ima-sync/
 .hugo_build.lock
 node_modules/
 .workbuddy/memory/

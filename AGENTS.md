@@ -106,6 +106,7 @@ README.md                   # 面向人的使用说明
 - **INV-04（FR-04）**：部署仅由 `main` 分支触发，使用内置 `GITHUB_TOKEN`，不得硬编码个人访问密钥。
 - **INV-05（FR-02 / DEC-03）**：`src/site/hugo.toml` 的 `baseURL` 是主域唯一事实源，校验脚本必须读取该配置，不得另写死域名；阶段一使用 `https://linyuang.github.io/`。
 - **INV-06（FR-05 / DEC-04）**：ima 同步必须默认拒绝，白名单外置在 `config/ima-whitelist.json`，拒绝规则优先于允许规则；不得在白名单为空时放行文档。
+- **INV-07（FR-06）**：ima 文章以 `ima_media_id` 与正文 SHA-256 做增量判定，front matter 必须保留这两个字段；未通过合规校验与构建校验的改动不得提交推送。
 
 ## 6. 测试约定
 

@@ -27,7 +27,7 @@
     "denyPriority": "deniedMediaIds > deniedFolderIds > allowedMediaIds > allowedFolderIds",
     "description": "allowedFolderIds 按文件夹递归放行；allowedMediaIds 单篇放行；denied* 显式排除且优先级最高。folder_path_ids 须包含从根到父级的全部文件夹 ID。"
   },
-  "allowedFolderIds": [],
+  "allowedFolderIds": ["folder_7543596605527218"],
   "allowedMediaIds": [],
   "deniedFolderIds": [],
   "deniedMediaIds": [],

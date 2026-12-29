@@ -13,6 +13,7 @@
 | `FR-03` | 展示合规自动校验 | `tests/compliance.test.mjs` | `src/verify-site.mjs` |
 | `FR-04` | GitHub Pages 部署工作流 | `tests/deploy-workflow.test.mjs` | `src/verify-workflow.mjs` |
 | `FR-05` | ima 白名单增量同步筛选 | `tests/ima-whitelist.test.mjs` | `src/ima-whitelist.mjs` |
+| `FR-06` | 增量生成 Hugo Markdown 文章 | `tests/ima-sync.test.mjs` | `src/ima-sync.mjs` |
 
 ## 2. 架构决策追溯（DEC → ADR → 测试 → 代码）
 
