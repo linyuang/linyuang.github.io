@@ -1,13 +1,13 @@
 /**
- * 站点构建产物与展示合规校验器（FR-01 / FR-02 / FR-03 / DEC-01 / DEC-02）
+ * 站点构建产物与展示合规校验器（FR-01 / FR-02 / FR-03 / DEC-01 / DEC-02 / DEC-03）
  * 主流程：遍历 public 目录 → 检查必备页面与订阅输出 → 扫描 HTML 展示合规。
  * 设计约束：纯本地文件读取，不发起网络请求；可被 CI 或上线验收直接调用。
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-// @spec FR-01 @spec FR-02 @spec FR-03 @decision DEC-01 @decision DEC-02
-// @guard tests/site-output.test.mjs @guard tests/compliance.test.mjs
+// @spec FR-01 @spec FR-02 @spec FR-03 @decision DEC-01 @decision DEC-02 @decision DEC-03
+// @guard tests/site-output.test.mjs @guard tests/compliance.test.mjs @guard tests/domain-config.test.mjs
 const REQUIRED_PAGES = ['index.html', '404.html', 'about/index.html', 'archive/index.html'];
 const DEFLECT_WORDS = [
   '二维码', '扫码', '加我', '加好友', '进群', '微信群', '私信',
@@ -33,6 +33,19 @@ function visibleText(html) {
     .replace(/<[^>]+>/g, ' ')
     .replace(/&[a-z]+;|&#\d+;/gi, ' ')
     .replace(/\s+/g, ' ');
+}
+
+/**
+ * 从 hugo.toml 读取 baseURL，作为主域唯一事实源（DEC-03）。
+ * @param {string} configPath Hugo 配置文件路径
+ * @returns {string} 含末尾斜杠的站点根 URL
+ */
+// @decision DEC-03
+export function readBaseURLFromHugoConfig(configPath) {
+  const content = readFileSync(configPath, 'utf8');
+  const match = content.match(/^\s*baseURL\s*=\s*['"]([^'"]+)['"]/m);
+  if (!match) throw new Error(`${configPath} 缺少 baseURL 配置`);
+  return match[1].endsWith('/') ? match[1] : `${match[1]}/`;
 }
 
 /** 提取 baseURL 主机名，用于区分站内链接与外链。 */

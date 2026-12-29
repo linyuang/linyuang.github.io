@@ -104,6 +104,7 @@ README.md                   # 面向人的使用说明
 - **INV-02（FR-02 / DEC-01）**：构建产物必须包含全文 RSS（`index.xml`）、`sitemap.xml` 与指向主域的 canonical，生成器替换不得破坏该输出契约。
 - **INV-03（FR-03 / DEC-02）**：站内不放二维码、外部联系方式与第三方水印；评论默认审核后展示，统计优先无 Cookie 并在隐私政策告知。
 - **INV-04（FR-04）**：部署仅由 `main` 分支触发，使用内置 `GITHUB_TOKEN`，不得硬编码个人访问密钥。
+- **INV-05（FR-02 / DEC-03）**：`src/site/hugo.toml` 的 `baseURL` 是主域唯一事实源，校验脚本必须读取该配置，不得另写死域名；阶段一使用 `https://linyuang.github.io/`。
 
 ## 6. 测试约定
 

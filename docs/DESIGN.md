@@ -4,7 +4,7 @@
 
 ## 1. 立意（Why）
 
-个人博客：Hugo + GitHub Pages，自有域名，Markdown 源文件与 Git 备份，离线可迁移
+个人博客：Hugo + GitHub Pages，阶段一平台域名（DEC-03，后续可切自有域名），Markdown 源文件与 Git 备份，离线可迁移
 
 ## 2. 工程纪律
 
@@ -16,6 +16,7 @@
 ## 3. 公共 API 契约（立项后补充）
 
 - `verifySite(publicDir, { baseURL })` → `{ ok, errors, pages }`：校验构建产物的页面、全文 RSS、sitemap、canonical 与展示合规（FR-01 / FR-02 / FR-03）。
+- `readBaseURLFromHugoConfig(configPath)` → `string`：从 `hugo.toml` 读取主域，避免校验脚本与站点配置两处不一致（DEC-03）。
 - `verifyWorkflow(workflowPath)` → `{ ok, errors }`：校验部署工作流的触发、构建、发布与密钥安全（FR-04）。
 
 ## 4. 架构（立项后补充）
@@ -36,6 +37,7 @@ public/ ──► scripts/verify.mjs ──► peaceiris/actions-gh-pages ──
 | 1 | FR-01 / FR-02 / DEC-01：静态页面与订阅输出 | `tests/site-output.test.mjs` |
 | 2 | FR-03 / DEC-02：展示合规与商业标注 | `tests/compliance.test.mjs` |
 | 3 | FR-04：GitHub Pages 部署工作流 | `tests/deploy-workflow.test.mjs` |
+| 4 | FR-02 / DEC-03：baseURL 单一事实源与平台域名 | `tests/domain-config.test.mjs` |
 
 ## 6. 已知限制
 

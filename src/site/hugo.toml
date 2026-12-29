@@ -1,8 +1,9 @@
-# 站点配置（FR-01 / FR-02）：上线前把 baseURL 替换为你本人实名注册的自有域名。
-baseURL = 'https://example.com/'
+# 站点配置（FR-01 / FR-02 / DEC-03）：阶段一使用 GitHub Pages 平台域名；
+# 后续接入自有域名时仅需替换 baseURL 并新增 static/CNAME。
+baseURL = 'https://linyuang.github.io/'
 languageCode = 'zh-CN'
 defaultContentLanguage = 'zh-cn'
-title = '个人博客'
+title = 'linyuang 的博客'
 enableRobotsTXT = true
 enableGitInfo = false
 

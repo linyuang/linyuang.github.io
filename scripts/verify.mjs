@@ -4,11 +4,12 @@
  * 设计约束：纯本地文件检查，无网络副作用；CI 与本地共用同一入口。
  */
 import { verifyWorkflow } from '../src/verify-workflow.mjs';
-import { verifySite } from '../src/verify-site.mjs';
+import { readBaseURLFromHugoConfig, verifySite } from '../src/verify-site.mjs';
 
 // @spec FR-04 @guard tests/deploy-workflow.test.mjs
 const workflow = verifyWorkflow('.github/workflows/deploy.yml');
-const site = verifySite('./public', { baseURL: 'https://example.com/' });
+const baseURL = readBaseURLFromHugoConfig('src/site/hugo.toml');
+const site = verifySite('./public', { baseURL });
 const errors = [...workflow.errors, ...site.errors];
 for (const error of errors) console.error(`ERROR ${error}`);
 console.log(`站点校验完成：页面 ${site.pages} 个，ERROR ${errors.length} 条`);

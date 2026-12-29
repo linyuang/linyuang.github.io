@@ -19,6 +19,7 @@
 |---|---|---|---|
 | `DEC-01` | Hugo 而非 Hexo，内置 RSS/sitemap | `tests/site-output.test.mjs` | `src/verify-site.mjs`、`docs/ADR/DEC-01.md` |
 | `DEC-02` | Markdown 与图片分离、评论统计外接 | `tests/compliance.test.mjs` | `src/verify-site.mjs`、`docs/ADR/DEC-02.md` |
+| `DEC-03` | 阶段一用平台域名，baseURL 单一事实源 | `tests/domain-config.test.mjs` | `src/verify-site.mjs`、`docs/ADR/DEC-03.md` |
 
 ## 3. 反向溯源方法
 

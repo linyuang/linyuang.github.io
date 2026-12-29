@@ -30,6 +30,7 @@
 |---|---|---|
 | `DEC-01` | 选用 Hugo 而非 Hexo：单二进制、构建快、RSS/sitemap 内置 | `tests/site-output.test.mjs` |
 | `DEC-02` | Markdown 与图片分离、源文件进 Git；评论与统计默认外接 | `tests/compliance.test.mjs` |
+| `DEC-03` | 阶段一使用 GitHub Pages 平台域名 `linyuang.github.io` 零成本上线，保留后续切换自有域名的能力 | `tests/domain-config.test.mjs` |
 
 ## 4. 追溯关系
 

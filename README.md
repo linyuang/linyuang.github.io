@@ -1,12 +1,12 @@
 # 个人博客：Hugo + GitHub Pages
 
-零托管费、自有域名、Markdown 源文件进 Git、可随时搬走的个人博客工程。项目采用 SDD + TDD 纪律，规格见 `docs/SPEC.md`，完整建站方案见 `docs/个人博客建站方案.md`。
+零托管费、Markdown 源文件进 Git、可随时搬走的个人博客工程。阶段一使用 GitHub Pages 平台域名 `https://linyuang.github.io/`（DEC-03），后续可平滑切换自有域名。项目采用 SDD + TDD 纪律，规格见 `docs/SPEC.md`，完整建站方案见 `docs/个人博客建站方案.md`。
 
 ## 目录结构
 
 ```
 src/site/                    # Hugo 站点源码（Markdown 正文与图片分离）
-  hugo.toml                  # 站点配置，上线前替换 baseURL
+  hugo.toml                  # 站点配置，baseURL 为主域唯一事实源（DEC-03）
   content/posts/             # 文章 Markdown 源文件
   static/images/             # 图片与附件独立目录
   static/css/style.css       # 自建开源样式，无外链资源
@@ -37,24 +37,18 @@ node scripts/verify.mjs
 
 PowerShell 中把 `"$(pwd)/public"` 换成 `$PWD\public`。
 
-## 二、上线步骤
+## 二、上线与后续切换自有域名
 
-1. **建仓库**：在 GitHub 新建仓库，默认分支设为 `main`。仓库名可用 `<用户名>.github.io`（用户站）或任意名称（项目站）。
-2. **推代码**：
-   ```bash
-   git init
-   git add .
-   git commit -m "feat(blog): initial Hugo site with GitHub Pages workflow | 初始化 Hugo 博客与部署工作流 [FR-01][FR-02][FR-03][FR-04]"
-   git branch -M main
-   git remote add origin <你的仓库地址>
-   git push -u origin main
-   ```
-3. **开启 Pages**：GitHub 仓库 → Settings → Pages → Build and deployment → Source 选 `Deploy from a branch`，Branch 选 `gh-pages` / `(root)`，保存。
-4. **配自定义域名**（域名须注册在本人实名账号下，并开启自动续费）：
-   - 修改 `src/site/hugo.toml` 的 `baseURL` 为你的自有域名；
-   - 在 `src/site/static/CNAME` 写入同一个域名（或在 Settings → Pages → Custom domain 填写）；
-   - DNS 把主域 CNAME 指向 `<用户名>.github.io`，`www` 301 到主域；勾选 Enforce HTTPS。
-5. **首次验收**：推送后约 1–3 分钟查看 Actions 是否成功，访问自有域名核对首页、文章页、归档、关于、404、`index.xml`、`sitemap.xml`。
+阶段一（当前，DEC-03）：仓库 `linyuang.github.io`，站点地址 `https://linyuang.github.io/`，0 元/年，免域名注册、免 DNS、免备案。
+
+```bash
+gh repo create linyuang.github.io --public --source=. --remote=origin
+git push -u origin main
+```
+
+推送后 GitHub Actions 自动构建 Hugo、运行 `node scripts/verify.mjs` 并发布到 `gh-pages` 分支；用户站通常自动开启 Pages，若未生效可在 Settings → Pages → Build and deployment 中把 Source 设为 `Deploy from a branch`、Branch 选 `gh-pages` / `(root)`。首次验收：访问 `https://linyuang.github.io/` 核对首页、文章页、归档、关于、404、`index.xml`、`sitemap.xml`。
+
+后续切换自有域名时（`docs/个人博客建站方案.md` 为终态规范）：在本人实名账号下注册并开启自动续费，改 `src/site/hugo.toml` 的 `baseURL`、新增 `src/site/static/CNAME`、设置 DNS（主域 CNAME 指向 `<用户名>.github.io`，`www` 301 到主域）并勾选 Enforce HTTPS，同时保留旧路径 301 与旧站过渡期。
 
 ## 三、常用校验命令
 
@@ -71,7 +65,7 @@ PowerShell 中把 `"$(pwd)/public"` 换成 `$PWD\public`。
 - 评论默认审核后展示，并配至少一层反垃圾；统计优先无 Cookie 方案并在隐私政策写明口径。
 - 站内不放二维码、外部联系方式与第三方水印；订阅走站内全文 RSS。
 - 备份三份：Markdown 源文件进 Git、站点快照、图片独立存放，至少一份异地；每季度做一次恢复演练。
-- 托管 0 元/年，域名 30–100 元/年；境外托管不承诺国内访问速度。
+- 阶段一托管与域名均 0 元/年；后续切自有域名约 30–100 元/年；境外托管不承诺国内访问速度。
 
 ## 开发规范
 
