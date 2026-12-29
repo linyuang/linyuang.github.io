@@ -28,7 +28,7 @@ function makeCompliantSite(body = '<p>正文内容，站内订阅请使用 RSS�
     writeFileSync(join(pub, file), '<!doctype html><html><head><title>基础页</title></head><body>基础内容</body></html>');
   }
   writeFileSync(join(pub, 'posts/hello/index.html'), html);
-  writeFileSync(join(pub, 'index.xml'), `<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  writeFileSync(join(pub, 'index.xml'), `<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
     <channel><title>站内订阅</title><link>${BASE}</link><item><title>文章</title>
     <content:encoded><![CDATA[<p>这是足够长的全文正文内容，用于验证全文 RSS 订阅输出是否完整可用，不依赖第三方平台。</p>]]></content:encoded>
     </item></channel></rss>`);

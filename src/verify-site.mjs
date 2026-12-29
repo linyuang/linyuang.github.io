@@ -84,6 +84,7 @@ export function verifySite(publicDir, options = {}) {
     errors.push('缺少全文 RSS（index.xml）');
   } else {
     const rss = readFileSync(rssPath, 'utf8');
+    if (!rss.trimStart().startsWith('<?xml')) errors.push('RSS 的 XML 声明缺失或被 HTML 转义');
     if (!/<rss\b/i.test(rss) || !/<item\b/i.test(rss)) errors.push('RSS 缺少条目');
     if (!/<content:encoded\b/i.test(rss) && !/<description>\s*.{80,}/i.test(rss)) {
       errors.push('RSS 不是全文输出');

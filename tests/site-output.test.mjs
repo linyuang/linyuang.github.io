@@ -5,7 +5,7 @@
  */
 import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { verifySite } from '../src/verify-site.mjs';
@@ -76,4 +76,12 @@ test('FR-02 缺少全文 RSS 或 canonical 时报错', () => {
   const result = verifySite(pub, { baseURL: BASE });
   assert.ok(result.errors.some((e) => e.includes('RSS')));
   assert.ok(result.errors.some((e) => e.includes('canonical')));
+});
+
+test('FR-02 RSS 的 XML 声明不得被转义', () => {
+  const pub = makeSite();
+  const rss = readFileSync(join(pub, 'index.xml'), 'utf8');
+  writeFileSync(join(pub, 'index.xml'), rss.replace('<?xml', '&lt;?xml'));
+  const result = verifySite(pub, { baseURL: BASE });
+  assert.ok(result.errors.some((e) => e.includes('RSS') && e.includes('XML')));
 });
