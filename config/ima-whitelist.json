@@ -4,6 +4,24 @@
   "knowledgeBaseName": "yuang的知识库",
   "rootFolderId": "folder_7543596605527218",
   "rootFolderName": "学习",
+  "idDirectory": {
+    "folders": {
+      "folder_7543596605527218": "学习（根目录）",
+      "folder_7543596676812758": "学习/typescript",
+      "folder_7543598266472716": "学习/技术栈扩展",
+      "folder_7543601139548730": "学习/技术栈扩展/W2",
+      "folder_7543598291637476": "学习/技术栈扩展/W3"
+    },
+    "documents": {
+      "note_cls1_e55edf5f5940d4cab22d8760c3531d1e_7543598073511963": "typescript/eslint",
+      "note_cls1_e55edf5f5940d4cab22d8760c3531d1e_7543597784105882": "typescript/单元测试",
+      "note_cls1_e55edf5f5940d4cab22d8760c3531d1e_7543597352092953": "typescript/安全最佳实践",
+      "note_cls1_e55edf5f5940d4cab22d8760c3531d1e_7543596383229967": "typescript/最大化性能优化",
+      "note_cls1_e55edf5f5940d4cab22d8760c3531d1e_7543601181493822": "技术栈扩展/W2/2026.12.12",
+      "note_cls1_e55edf5f5940d4cab22d8760c3531d1e_7543598325171953": "技术栈扩展/W3/未命名笔记"
+    },
+    "note": "以上为 2026-12-29 从 ima 目录树读取的快照；新增笔记后让 WorkBuddy 列一次目录即可补全。"
+  },
   "rules": {
     "default": "deny",
     "denyPriority": "deniedMediaIds > deniedFolderIds > allowedMediaIds > allowedFolderIds",
