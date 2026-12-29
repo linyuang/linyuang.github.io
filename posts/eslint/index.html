@@ -1,0 +1,113 @@
+<!doctype html><html lang=zh-cn><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>eslint · linyuang 的博客</title><meta name=description content="用于检测代码编写和格式化问题。 1、准备 安装相关依赖： eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin jiti。具体看配置文件类型，如果是ts文件，就需…"><link rel=canonical href=https://linyuang.github.io/posts/eslint/><link rel=alternate type=application/rss+xml title="linyuang 的博客" href=/index.xml><link rel=stylesheet href=/css/style.css></head><body><header class=site-header><nav class=site-nav><a class=site-title href=/>linyuang 的博客</a>
+<a href=/>首页</a>
+<a href=/archive/>归档</a>
+<a href=/about/>关于</a>
+<a href=/subscribe/>订阅</a></nav></header><main class=site-main><article class=post><h1>eslint</h1><p class=post-meta><time datetime=2026-12-29>发布 2026-12-29</time>
+<time datetime=2026-12-29>更新 2026-12-29</time>
+<span class=post-cat>技术</span></p><p class=post-lead>用于检测代码编写和格式化问题。 1、准备 安装相关依赖： eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin jiti。具体看配置文件类型，如果是ts文件，就需…</p><div class=post-body><p>用于检测代码编写和格式化问题。</p><h3 id=1准备>1、准备</h3><p>安装相关依赖：</p><p>eslint</p><p>@typescript-eslint/parser</p><p>@typescript-eslint/eslint-plugin</p><p>jiti。具体看配置文件类型，如果是ts文件，就需要安装此依赖。若为mjs文件，则无需安装。</p><p>\neslint.config.ts\n</p><h3 id=2创建配置文件>2、创建配置文件</h3><p>执行初始化指令</p><p>npx eslint -init</p><p>生成配置如下：</p><p>import js from &lsquo;@eslint/js&rsquo;
+import globals from &lsquo;globals&rsquo;
+import tseslint from &rsquo;typescript-eslint'
+import pluginVue from &rsquo;eslint-plugin-vue'
+import { defineConfig } from &rsquo;eslint/config'</p><p>export default defineConfig([
+{
+files: ["<strong>/*.{js,mjs,cjs,ts,mts,cts,vue}"],
+plugins: { js },
+extends: [&ldquo;js/recommended&rdquo;],
+languageOptions: { globals: globals.browser },
+},
+{
+files: [&ldquo;vite.config.ts&rdquo;, &ldquo;eslint.config.ts&rdquo;, &ldquo;</strong>/<em>.config.{js,ts,mjs,mts}&rdquo;],
+languageOptions: { globals: globals.node },
+},
+tseslint.configs.recommended,
+{
+files: ["**/</em>.{js,mjs,cjs,ts,mts,cts,vue}"],
+extends: [pluginVue.configs[&ldquo;flat/recommended&rdquo;]],
+},
+{
+files: ["**/*.vue"],
+rules: {
+&ldquo;vue/multi-word-component-names&rdquo;: &ldquo;off&rdquo;,
+},
+languageOptions: { parserOptions: { parser: tseslint.parser } },
+},
+]);</p><p>生成后要添加新配置过滤掉多余目录的检测，提高效率：</p><p>export default defineConfig([
+// 忽略路径需要自己添加配置。
+{
+ignores: ["<strong>/dist/</strong>", &ldquo;<strong>/node_modules/</strong>&rdquo;, &ldquo;<strong>/coverage/</strong>&rdquo;, &ldquo;<strong>/public/</strong>&rdquo;],
+},
+&mldr;
+]);</p><h3 id=3创建执行指令>3、创建执行指令</h3><p>在package.json中编写执行指令</p><p>&ldquo;lint&rdquo;: &ldquo;eslint .&rdquo;, // 检查格式问题
+&ldquo;lint:fix&rdquo;: &ldquo;eslint . &ndash;fix&rdquo; // 修复简单问题</p><h3 id=4代码格式化prettier>4、代码格式化：prettier</h3><p>4.1、引入prettier相关依赖</p><p>prettier：负责格式化（配合 .prettierrc / eslint-plugin-prettier）</p><p>eslint-plugin-prettier：让格式问题以 ESLint 报错形式出现，可被 &ndash;fix 修复</p><p>eslint-config-prettier：关闭 ESLint 中与 Prettier 冲突的格式规则</p><p>三个缺一不可：eslint-config-prettier 管"别打架"，eslint-plugin-prettier 管"执行格式化"，prettier 本身提供格式化引擎。</p><p>引入后需要在 eslint.config.ts/mjs 中补充 prettier 配置才能让eslint执行prettier的格式检测和修复。</p><p>注意：prettier解构必须放在最后，确保prettier的格式化规则能让eslint读取且生效。</p><p>export default defineConfig([
+{
+// 将 Prettier 作为 ESLint 规则运行（格式问题以 eslint 报错形式展示）
+// 注意：eslint-plugin-prettier 的 configs.recommended 是旧版（legacy）风格，
+// 在扁平化配置中需手动注册插件并启用规则
+// 所有文件（含 .vue）统一由 Prettier 负责格式化
+files: [&rsquo;**/*.{js,mjs,cjs,ts,mts,cts,vue}&rsquo;],
+plugins: { prettier: eslintPluginPrettier },
+rules: {
+&lsquo;prettier/prettier&rsquo;: [&rsquo;error&rsquo;, {
+// prettier 特定规则
+&mldr;
+}],
+&lsquo;arrow-body-style&rsquo;: &lsquo;off&rsquo;,
+&lsquo;prefer-arrow-callback&rsquo;: &lsquo;off&rsquo;,
+},
+},
+{
+// 必须放在最后：关闭所有可能与 Prettier 冲突的 ESLint 格式规则
+&mldr;prettier,
+},
+]);</p><p>4.2、创建 .prettierrc 文件</p><p>项目中和vscode中：</p><p>eslint依赖和扩展读取eslint.config.ts/eslint.config.mjs</p><p>prettier依赖和扩展读取.prettierrc文件</p><p>我们的格式化配置一般都会写在.prettierrc中，便于prettier依赖和扩展读取。eslint也是从eslint.config.ts逐层往上查找，没有配置&rsquo;prettier/prettier&rsquo;的话就会往上查找是否存在.pretttierrc文件，若有就会读取该文件获取相关配置。</p><p>正常值配置.pretttierrc就足够了，但vscode的eslint扩展插件可能读取不到该配置，导致检测跟格式起冲突。此时最直接的解决办法就是在eslint.config.ts/mjs写上prettier的配置。</p><p>export default defineConfig([
+{
+// 将 Prettier 作为 ESLint 规则运行（格式问题以 eslint 报错形式展示）
+// 注意：eslint-plugin-prettier 的 configs.recommended 是旧版（legacy）风格，
+// 在扁平化配置中需手动注册插件并启用规则
+// 所有文件（含 .vue）统一由 Prettier 负责格式化
+files: [&rsquo;**/*.{js,mjs,cjs,ts,mts,cts,vue}&rsquo;],
+plugins: { prettier: eslintPluginPrettier },
+rules: {
+&lsquo;prettier/prettier&rsquo;: [&rsquo;error&rsquo;, {
+// 写入 prettier 特定规则，解决eslint扩展读取不到 .prettierrc 的问题。
+semi: false,
+singleQuote: true,
+trailingComma: &ldquo;all&rdquo;,
+printWidth: 80,
+vueIndentScriptAndStyle: false,
+endOfLine: &ldquo;lf&rdquo;
+}],
+&lsquo;arrow-body-style&rsquo;: &lsquo;off&rsquo;,
+&lsquo;prefer-arrow-callback&rsquo;: &lsquo;off&rsquo;,
+},
+},
+&mldr;
+]);</p><p>这样虽然能解决问题，但又引发了个问题：有两个需要维护的文件（.prettierrc 和 eslint.config.ts），那就容易出现漏一个文件更新的问题。那如何解决？可以使用 node 的同步读取文件方法，读取 .prettierrc 的内容来解决维护两个文件的情况。</p><p>注意：使用node:fs时，需要引入@types/node来解决ts类型读取不到问题。</p><p>import { readFileSync } from &rsquo;node:fs&rsquo;;
+import { defineConfig } from &rsquo;eslint/config&rsquo;;</p><p>// 单一真源：格式化选项统一从 .prettierrc 读取，团队成员只需维护该文件
+// 直接读取并解析 JSON，规避 jiti 下 prettier 模块导出的兼容性问题
+const prettierOptions = {
+&mldr;(JSON.parse(readFileSync(new URL(&rsquo;./.prettierrc&rsquo;, import.meta.url), &lsquo;utf-8&rsquo;)) || {}),
+// 兜底：确保 .vue 的 script/style 内容不缩进两格
+vueIndentScriptAndStyle: false,
+};</p><p>export default defineConfig([
+&mldr;
+{
+// 将 Prettier 作为 ESLint 规则运行（格式问题以 eslint 报错形式展示）
+// 注意：eslint-plugin-prettier 的 configs.recommended 是旧版（legacy）风格，
+// 在扁平化配置中需手动注册插件并启用规则
+// 所有文件（含 .vue）统一由 Prettier 负责格式化
+files: [&rsquo;**/*.{js,mjs,cjs,ts,mts,cts,vue}&rsquo;],
+plugins: { prettier: eslintPluginPrettier },
+rules: {
+&lsquo;prettier/prettier&rsquo;: [&rsquo;error&rsquo;, prettierOptions],
+&lsquo;arrow-body-style&rsquo;: &lsquo;off&rsquo;,
+&lsquo;prefer-arrow-callback&rsquo;: &lsquo;off&rsquo;,
+},
+},
+{
+// 必须放在最后：关闭所有可能与 Prettier 冲突的 ESLint 格式规则
+&mldr;prettier,
+},
+]);</p></div><p class=post-tags>typescript</p></article></main><footer class=site-footer><span>© 2026 linyuang 的博客</span>
+<span class=footer-links><a href=/subscribe/>RSS 订阅</a>
+<a href=/privacy/>隐私政策</a></span></footer></body></html>

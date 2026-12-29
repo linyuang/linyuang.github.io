@@ -1,0 +1,26 @@
+<!doctype html><html lang=zh-cn><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>2026.12.12 · linyuang 的博客</title><meta name=description content="一、React实战 1、eslint检查 1）路由组件导出检测：react-refresh/only-export-components 此eslint检测，要求组件只能有一个导出，但有时我们为了逻辑内聚，会让路由配置也写在组件中导出，就通…"><link rel=canonical href=https://linyuang.github.io/posts/2026.12.12/><link rel=alternate type=application/rss+xml title="linyuang 的博客" href=/index.xml><link rel=stylesheet href=/css/style.css></head><body><header class=site-header><nav class=site-nav><a class=site-title href=/>linyuang 的博客</a>
+<a href=/>首页</a>
+<a href=/archive/>归档</a>
+<a href=/about/>关于</a>
+<a href=/subscribe/>订阅</a></nav></header><main class=site-main><article class=post><h1>2026.12.12</h1><p class=post-meta><time datetime=2026-12-12>发布 2026-12-12</time>
+<time datetime=2026-12-12>更新 2026-12-12</time>
+<span class=post-cat>技术</span></p><p class=post-lead>一、React实战 1、eslint检查 1）路由组件导出检测：react-refresh/only-export-components 此eslint检测，要求组件只能有一个导出，但有时我们为了逻辑内聚，会让路由配置也写在组件中导出，就通…</p><div class=post-body><h2 id=一react实战>一、React实战</h2><h3 id=1eslint检查>1、eslint检查</h3><p>1）路由组件导出检测：react-refresh/only-export-components</p><p>此eslint检测，要求组件只能有一个导出，但有时我们为了逻辑内聚，会让路由配置也写在组件中导出，就通不过这个检测。示例：</p><p>export const EditUserRouterConfig = {
+path: &lsquo;/users/:id/edit&rsquo;,
+Component: EditUser,
+handle: {
+title: &lsquo;Edit User&rsquo;,
+breadcrumb: &lsquo;Edit User&rsquo;,
+}
+}</p><p>export default function EditUser() {
+return (
+// &mldr;
+)
+}</p><p>注意：shadcn组件库也会触发这个报障</p><p>解决方案：配置层定向豁免</p><p>{
+files: [&lsquo;src/App.tsx&rsquo;, &lsquo;src/views/<strong>/*.tsx&rsquo;, &lsquo;src/components/ui/</strong>/*.tsx&rsquo;],
+rules: {
+&lsquo;react-refresh/only-export-components&rsquo;: &lsquo;off&rsquo;,
+},
+}</p><p>2）TanStack Query</p><p>按推荐开启专属eslint检测后可能遇到以下报障：</p><p>E:\study\react\admin-insight\src\views\edit-user.tsx
+19:50 error Prefer using queryOptions() or infiniteQueryOptions() to co-locate queryKey and queryFn @tanstack/query/prefer-query-options</p><p>解决方案：配置用上queryQptions</p><h3 id=2ts类型>2、TS类型</h3><p>1）非空断言</p><p>! 是 TypeScript 的非空断言运算符（Non-null Assertion Operator），当我们的变量是xx | undefined时，就可以使用该断言符号来断言非undefined。示例：</p><table><thead><tr><th>写法</th><th>含义</th></tr></thead><tbody></tbody></table><p>|id|类型是 string | undefined|</p><p>|id!|语法层面移除 null / undefined 检查，断言为 string|</p></div><p class=post-tags>周记</p></article></main><footer class=site-footer><span>© 2026 linyuang 的博客</span>
+<span class=footer-links><a href=/subscribe/>RSS 订阅</a>
+<a href=/privacy/>隐私政策</a></span></footer></body></html>
