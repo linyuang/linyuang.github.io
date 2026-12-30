@@ -403,4 +403,84 @@ rules: {
 </table>
 <p>|id|类型是 string | undefined|</p>
 <p>|id!|语法层面移除 null / undefined 检查，断言为 string|</p>
+<p>2）重载</p>
+<p>// 对象结构断言
+export function isBelongTo<!-- raw HTML omitted -->(
+value: unknown,
+keys: readonly (keyof T)[]
+): value is T
+// 字符串联合断言
+export function isBelongTo<!-- raw HTML omitted -->(
+value: unknown,
+union: readonly T[]
+): value is T
+// 数组元素断言（非元组）：传入元素谓词，收窄为 T[]
+export function isBelongTo<!-- raw HTML omitted -->(
+value: unknown,
+isItem: (item: unknown) =&gt; item is T
+): value is T[]
+export function isBelongTo(
+value: unknown,
+list: readonly PropertyKey[] | ((item: unknown) =&gt; boolean)
+) {
+if (typeof list === &lsquo;function&rsquo;) {
+return Array.isArray(value) &amp;&amp; value.every(list)
+}
+if (typeof value === &lsquo;string&rsquo;) {
+return list.some((option) =&gt; option === value)
+}
+return (
+typeof value === &lsquo;object&rsquo; &amp;&amp;
+value !== null &amp;&amp;
+list.every((key) =&gt; key in value)
+)
+}</p>
+<h3 id="3引入echarts">3、引入echarts</h3>
+<ol>
+<li>按需引入</li>
+</ol>
+<p>可以根据实际需要引入对应的图表、组件、动画和渲染器（按需必要引入）。简单示例：</p>
+<p>import * as echarts from &rsquo;echarts&rsquo;;
+import { LineChart, type LineSeriesOption } from &rsquo;echarts/charts&rsquo;; // 图表：柱、折线、饼图
+import { GridComponent, type GridComponentOption } from &rsquo;echarts/components&rsquo;; // 组件：坐标系、浮窗提示、标题等组件
+import { UniversalTransition } from &rsquo;echarts/features&rsquo;; // 全局过渡动画等特性
+import { CanvasRenderer } from &rsquo;echarts/renderers&rsquo;; // 渲染器：canvas 或 svg</p>
+<p>type EChartsOption = echarts.ComposeOption&lt;GridComponentOption | LineSeriesOption&gt;;
+// 注册必须的组件
+echarts.use([
+GridComponent,
+LineChart,
+UniversalTransition,
+CanvasRenderer
+]);</p>
+<p>const LineChartRender = ({ title, data }: { title: string, data?: LineSeriesOption }): ReactNode =&gt; {
+// 因为要获取dom节点，所以需要调用 useEffect，确保在dom挂载渲染后才执行节点获取和echarts初始化。</p>
+<p>useEffect(() =&gt; {
+const chartDom: HTMLElement | null = document.querySelector(<code>#${title}</code>);
+if (!chartDom) return;
+const myChart = echarts.init(chartDom);
+const option: EChartsOption = {
+xAxis: {
+type: &lsquo;category&rsquo;,
+data: [&lsquo;Mon&rsquo;, &lsquo;Tue&rsquo;, &lsquo;Wed&rsquo;, &lsquo;Thu&rsquo;, &lsquo;Fri&rsquo;, &lsquo;Sat&rsquo;, &lsquo;Sun&rsquo;]
+},
+yAxis: {
+type: &lsquo;value&rsquo;
+},
+series: [
+{
+data: [150, 230, 224, 218, 135, 147, 260],
+type: &rsquo;line&rsquo;
+}
+]
+};
+myChart.setOption(option);
+return () =&gt; myChart.dispose();
+}, [data]);</p>
+<p>return (
+<!-- raw HTML omitted --><!-- raw HTML omitted --><br>
+)
+}</p>
+<h3 id="4交互">4、交互</h3>
+<p>1）防抖</p>
 ]]></content:encoded></item></channel></rss>
