@@ -28,7 +28,6 @@ rules: {
 &lt;p&gt;E:\study\react\admin-insight\src\views\edit-user.tsx
 19:50 error Prefer using queryOptions() or infiniteQueryOptions() to co-locate queryKey and queryFn @tanstack/query/prefer-query-options&lt;/p&gt;
 &lt;p&gt;解决方案：配置用上queryQptions&lt;/p&gt;
-&lt;p&gt;\n&lt;/p&gt;
 &lt;h3 id="2ts类型"&gt;2、TS类型&lt;/h3&gt;
 &lt;p&gt;1）非空断言&lt;/p&gt;
 &lt;p&gt;! 是 TypeScript 的非空断言运算符（Non-null Assertion Operator），当我们的变量是xx | undefined时，就可以使用该断言符号来断言非undefined。示例：&lt;/p&gt;</description><content:encoded><![CDATA[<h2 id="一react实战">一、React实战</h2>
@@ -61,7 +60,6 @@ rules: {
 <p>E:\study\react\admin-insight\src\views\edit-user.tsx
 19:50  error  Prefer using queryOptions() or infiniteQueryOptions() to co-locate queryKey and queryFn  @tanstack/query/prefer-query-options</p>
 <p>解决方案：配置用上queryQptions</p>
-<p>\n</p>
 <h3 id="2ts类型">2、TS类型</h3>
 <p>1）非空断言</p>
 <p>! 是 TypeScript 的非空断言运算符（Non-null Assertion Operator），当我们的变量是xx | undefined时，就可以使用该断言符号来断言非undefined。示例：</p>

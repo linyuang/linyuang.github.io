@@ -21,7 +21,7 @@ rules: {
 &lsquo;react-refresh/only-export-components&rsquo;: &lsquo;off&rsquo;,
 },
 }</p><p>2）TanStack Query</p><p>按推荐开启专属eslint检测后可能遇到以下报障：</p><p>E:\study\react\admin-insight\src\views\edit-user.tsx
-19:50 error Prefer using queryOptions() or infiniteQueryOptions() to co-locate queryKey and queryFn @tanstack/query/prefer-query-options</p><p>解决方案：配置用上queryQptions</p><p>\n</p><h3 id=2ts类型>2、TS类型</h3><p>1）非空断言</p><p>! 是 TypeScript 的非空断言运算符（Non-null Assertion Operator），当我们的变量是xx | undefined时，就可以使用该断言符号来断言非undefined。示例：</p><table><thead><tr><th>写法</th><th>含义</th></tr></thead><tbody></tbody></table><p>|id|类型是 string | undefined|</p><p>|id!|语法层面移除 null / undefined 检查，断言为 string|</p><p>2）重载</p><p>// 对象结构断言
+19:50 error Prefer using queryOptions() or infiniteQueryOptions() to co-locate queryKey and queryFn @tanstack/query/prefer-query-options</p><p>解决方案：配置用上queryQptions</p><h3 id=2ts类型>2、TS类型</h3><p>1）非空断言</p><p>! 是 TypeScript 的非空断言运算符（Non-null Assertion Operator），当我们的变量是xx | undefined时，就可以使用该断言符号来断言非undefined。示例：</p><table><thead><tr><th>写法</th><th>含义</th></tr></thead><tbody></tbody></table><p>|id|类型是 string | undefined|</p><p>|id!|语法层面移除 null / undefined 检查，断言为 string|</p><p>2）重载</p><p>// 对象结构断言
 export function isBelongTo(
 value: unknown,
 keys: readonly (keyof T)[]
