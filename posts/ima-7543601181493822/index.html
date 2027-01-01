@@ -21,6 +21,87 @@ rules: {
 &lsquo;react-refresh/only-export-components&rsquo;: &lsquo;off&rsquo;,
 },
 }</p><p>2）TanStack Query</p><p>按推荐开启专属eslint检测后可能遇到以下报障：</p><p>E:\study\react\admin-insight\src\views\edit-user.tsx
-19:50 error Prefer using queryOptions() or infiniteQueryOptions() to co-locate queryKey and queryFn @tanstack/query/prefer-query-options</p><p>解决方案：配置用上queryQptions</p></div><p class=post-tags>周记</p></article></main><footer class=site-footer><span>© 2027 linyuang 的博客</span>
+19:50 error Prefer using queryOptions() or infiniteQueryOptions() to co-locate queryKey and queryFn @tanstack/query/prefer-query-options</p><p>解决方案：配置用上queryQptions</p><p>\n</p><h3 id=2ts类型>2、TS类型</h3><p>1）非空断言</p><p>! 是 TypeScript 的非空断言运算符（Non-null Assertion Operator），当我们的变量是xx | undefined时，就可以使用该断言符号来断言非undefined。示例：</p><table><thead><tr><th>写法</th><th>含义</th></tr></thead><tbody></tbody></table><p>|id|类型是 string | undefined|</p><p>|id!|语法层面移除 null / undefined 检查，断言为 string|</p><p>2）重载</p><p>// 对象结构断言
+export function isBelongTo(
+value: unknown,
+keys: readonly (keyof T)[]
+): value is T
+// 字符串联合断言
+export function isBelongTo(
+value: unknown,
+union: readonly T[]
+): value is T
+// 数组元素断言（非元组）：传入元素谓词，收窄为 T[]
+export function isBelongTo(
+value: unknown,
+isItem: (item: unknown) => item is T
+): value is T[]
+export function isBelongTo(
+value: unknown,
+list: readonly PropertyKey[] | ((item: unknown) => boolean)
+) {
+if (typeof list === &lsquo;function&rsquo;) {
+return Array.isArray(value) && value.every(list)
+}
+if (typeof value === &lsquo;string&rsquo;) {
+return list.some((option) => option === value)
+}
+return (
+typeof value === &lsquo;object&rsquo; &&
+value !== null &&
+list.every((key) => key in value)
+)
+}</p><h3 id=3引入echarts>3、引入echarts</h3><ol><li>按需引入</li></ol><p>可以根据实际需要引入对应的图表、组件、动画和渲染器（按需必要引入）。简单示例：</p><p>import * as echarts from &rsquo;echarts&rsquo;;
+import { LineChart, type LineSeriesOption } from &rsquo;echarts/charts&rsquo;; // 图表：柱、折线、饼图
+import { GridComponent, type GridComponentOption } from &rsquo;echarts/components&rsquo;; // 组件：坐标系、浮窗提示、标题等组件
+import { UniversalTransition } from &rsquo;echarts/features&rsquo;; // 全局过渡动画等特性
+import { CanvasRenderer } from &rsquo;echarts/renderers&rsquo;; // 渲染器：canvas 或 svg</p><p>type EChartsOption = echarts.ComposeOption&lt;GridComponentOption | LineSeriesOption>;
+// 注册必须的组件
+echarts.use([
+GridComponent,
+LineChart,
+UniversalTransition,
+CanvasRenderer
+]);</p><p>const LineChartRender = ({ title, data }: { title: string, data?: LineSeriesOption }): ReactNode => {
+// 因为要获取dom节点，所以需要调用 useEffect，确保在dom挂载渲染后才执行节点获取和echarts初始化。</p><p>useEffect(() => {
+const chartDom: HTMLElement | null = document.querySelector(<code>#${title}</code>);
+if (!chartDom) return;
+const myChart = echarts.init(chartDom);
+const option: EChartsOption = {
+xAxis: {
+type: &lsquo;category&rsquo;,
+data: [&lsquo;Mon&rsquo;, &lsquo;Tue&rsquo;, &lsquo;Wed&rsquo;, &lsquo;Thu&rsquo;, &lsquo;Fri&rsquo;, &lsquo;Sat&rsquo;, &lsquo;Sun&rsquo;]
+},
+yAxis: {
+type: &lsquo;value&rsquo;
+},
+series: [
+{
+data: [150, 230, 224, 218, 135, 147, 260],
+type: &rsquo;line&rsquo;
+}
+]
+};
+myChart.setOption(option);
+return () => myChart.dispose();
+}, [data]);</p><p>return (<br>)
+}</p><h3 id=4交互>4、交互</h3><p>1）防抖</p><p>从当下的情况看，防抖只能利用双状态 + 定时器实现防抖。</p><p>// 筛选条件初始值从路由 query 恢复
+const [searchKey, setSearchKey] = useState(&rsquo;&rsquo;)
+// 要多定义debouncedSearchKey的原因：searchKey用来显示用户的输入，否则按下按钮后，页面会无反应。
+// debouncedSearchKey才是用来最终触发查询的。
+const [debouncedSearchKey, setDebouncedSearchKey] = useState(&rsquo;&rsquo;)
+// 搜索防抖 300ms，输入停止后再触发查询；初始值来自路由，无需重置翻页
+useEffect(() => {
+if (searchKey === debouncedSearchKey) return
+const searchTimer = setTimeout(() => {
+setDebouncedSearchKey(searchKey)
+setPage(1)
+}, 300)
+return () => clearTimeout(searchTimer)
+}, [searchKey])
+// 发起请求
+const { data, isLoading } = useQuery(
+usersListQueryOptions(debouncedSearchKey, role, status, sortOrder, page, size)
+)</p><p>利用 queryClient.invalidateQueries 强制不新鲜 + 定时器的路子行不通，原因：这种实现方式得要求 queryKey 不可变，但正常情况下，queryKey得包含所有筛选条件，这样才能给每种筛选条件组合分配缓存，互不串数据。</p><p>2）记录滚动情况</p><p>有些页面要求离开时记录滚动情况，等回来时恢复。那我们就没有必要去监听滚动条变化，只需要自离开之前记录一次滚动条情况就足够了。这里可以用到 useLayoutEffect 特性，它跟 useEffect 的区别：</p><table><thead><tr><th>类型</th><th>清理执行时机</th><th>此时 DOM 状态</th></tr></thead><tbody></tbody></table><p>|useLayoutEffect|commit 阶段的 mutation 阶段，同步执行|旧 DOM 尚未移除 ✅|</p><p>|useEffect|commit 之后的 passive effects 阶段，异步执行|旧 DOM 已经移除 ❌|</p><p>由于是同步执行，所以会带来性能问题，千万不要滥用它。</p></div><p class=post-tags>周记</p></article></main><footer class=site-footer><span>© 2027 linyuang 的博客</span>
 <span class=footer-links><a href=/subscribe/>RSS 订阅</a>
 <a href=/privacy/>隐私政策</a></span></footer></body></html>
