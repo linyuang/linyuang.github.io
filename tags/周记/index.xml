@@ -1,4 +1,65 @@
-<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>linyuang 的博客</title><link>https://linyuang.github.io/</link><description>个人随笔与技术笔记，正文以 Markdown 源文件保存，支持全文 RSS 订阅。</description><language>zh-cn</language><atom:link href="https://linyuang.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>2026.12.12</title><link>https://linyuang.github.io/posts/ima-7543601181493822/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543601181493822/</guid><pubDate>Sat, 12 Dec 2026 10:00:00 +0800</pubDate><description>&lt;h2 id="一react实战"&gt;一、React实战&lt;/h2&gt;
+<?xml version="1.0" encoding="utf-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>linyuang 的博客</title><link>https://linyuang.github.io/</link><description>个人随笔与技术笔记，正文以 Markdown 源文件保存，支持全文 RSS 订阅。</description><language>zh-cn</language><atom:link href="https://linyuang.github.io/index.xml" rel="self" type="application/rss+xml"/><item><title>单测：Vitest + RTL</title><link>https://linyuang.github.io/posts/ima-7543598325171953/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543598325171953/</guid><pubDate>Fri, 01 Jan 2027 23:03:08 +0800</pubDate><description>&lt;h2 id="单测vitest--rtl"&gt;单测：Vitest + RTL&lt;/h2&gt;
+&lt;h2 id="一问答"&gt;一、问答&lt;/h2&gt;
+&lt;p&gt;1、Testing Library 为什么优先 getByRole 而不是 getByTestId？&lt;/p&gt;
+&lt;p&gt;不知。&lt;/p&gt;
+&lt;p&gt;2、测 Hook 里的定时器要怎么做？&lt;/p&gt;
+&lt;p&gt;不知。&lt;/p&gt;
+&lt;p&gt;3、行覆盖率 80% 能说明测试写得好吗？&lt;/p&gt;
+&lt;p&gt;不知。&lt;/p&gt;
+&lt;h2 id="二vitest"&gt;二、Vitest&lt;/h2&gt;
+&lt;h3 id="1全局导入"&gt;1、全局导入&lt;/h3&gt;
+&lt;p&gt;每个测试文件都要导入 test 、 expect 、 describe 和其他函数会显得麻烦，这时可以使用全局导入的方式解决此问题。&lt;/p&gt;
+&lt;p&gt;// vitest.config.js
+import { defineConfig } from &amp;lsquo;vitest/config&amp;rsquo;&lt;/p&gt;
+&lt;p&gt;export default defineConfig({
+test: {
+globals: true,
+},
+})&lt;/p&gt;
+&lt;p&gt;提示：如果你使用 TypeScript，请在 tsconfig.json 的 compilerOptions 中添加 &amp;ldquo;types&amp;rdquo;: [&amp;ldquo;vitest/globals&amp;rdquo;] 以获得正确的类型支持。&lt;/p&gt;
+&lt;p&gt;上述配置就能直接不用导入了&lt;/p&gt;
+&lt;p&gt;test(&amp;rsquo;no import needed&amp;rsquo;, () =&amp;gt; {
+expect(1 + 1).toBe(2)
+})&lt;/p&gt;
+&lt;h3 id="2用法testexpectdescribe"&gt;2、用法：test、expect、describe&lt;/h3&gt;
+&lt;p&gt;1）test&lt;/p&gt;
+&lt;p&gt;test是测试用例的单位，用来承载测试用例内容。具体示例：&lt;/p&gt;
+&lt;p&gt;import { expect, test } from &amp;lsquo;vitest&amp;rsquo;&lt;/p&gt;</description><content:encoded><![CDATA[<h2 id="单测vitest--rtl">单测：Vitest + RTL</h2>
+<h2 id="一问答">一、问答</h2>
+<p>1、Testing Library 为什么优先 getByRole 而不是 getByTestId？</p>
+<p>不知。</p>
+<p>2、测 Hook 里的定时器要怎么做？</p>
+<p>不知。</p>
+<p>3、行覆盖率 80% 能说明测试写得好吗？</p>
+<p>不知。</p>
+<h2 id="二vitest">二、Vitest</h2>
+<h3 id="1全局导入">1、全局导入</h3>
+<p>每个测试文件都要导入 test 、 expect 、 describe 和其他函数会显得麻烦，这时可以使用全局导入的方式解决此问题。</p>
+<p>// vitest.config.js
+import { defineConfig } from &lsquo;vitest/config&rsquo;</p>
+<p>export default defineConfig({
+test: {
+globals: true,
+},
+})</p>
+<p>提示：如果你使用 TypeScript，请在 tsconfig.json 的 compilerOptions 中添加 &ldquo;types&rdquo;: [&ldquo;vitest/globals&rdquo;] 以获得正确的类型支持。</p>
+<p>上述配置就能直接不用导入了</p>
+<p>test(&rsquo;no import needed&rsquo;, () =&gt; {
+expect(1 + 1).toBe(2)
+})</p>
+<h3 id="2用法testexpectdescribe">2、用法：test、expect、describe</h3>
+<p>1）test</p>
+<p>test是测试用例的单位，用来承载测试用例内容。具体示例：</p>
+<p>import { expect, test } from &lsquo;vitest&rsquo;</p>
+<p>test(&lsquo;Math.sqrt works for perfect squares&rsquo;, () =&gt; {
+expect(Math.sqrt(4)).toBe(2)
+expect(Math.sqrt(144)).toBe(12)
+expect(Math.sqrt(0)).toBe(0)
+})</p>
+<p>注意：test和it的作用是一样的，你可以选择使用test或it，具体看你习惯。若项目需要统一用法，可以使用 ESLint 规则：consistent-test-it。</p>
+<p>2）expect</p>
+<p>测试用例中的结果断言</p>
+]]></content:encoded></item><item><title>2026.12.12</title><link>https://linyuang.github.io/posts/ima-7543601181493822/</link><guid isPermaLink="true">https://linyuang.github.io/posts/ima-7543601181493822/</guid><pubDate>Sat, 12 Dec 2026 10:00:00 +0800</pubDate><description>&lt;h2 id="一react实战"&gt;一、React实战&lt;/h2&gt;
 &lt;h3 id="1eslint检查"&gt;1、eslint检查&lt;/h3&gt;
 &lt;p&gt;1）路由组件导出检测：react-refresh/only-export-components&lt;/p&gt;
 &lt;p&gt;此eslint检测，要求组件只能有一个导出，但有时我们为了逻辑内聚，会让路由配置也写在组件中导出，就通不过这个检测。示例：&lt;/p&gt;

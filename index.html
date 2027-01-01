@@ -2,7 +2,15 @@
 <a href=/>首页</a>
 <a href=/archive/>归档</a>
 <a href=/about/>关于</a>
-<a href=/subscribe/>订阅</a></nav></header><main class=site-main><section class=post-list><article class=post-card><h2><a href=/posts/ima-7543598073511963/>eslint</a></h2><p class=post-meta><time datetime=2026-12-29>2026-12-29</time>
+<a href=/subscribe/>订阅</a></nav></header><main class=site-main><section class=post-list><article class=post-card><h2><a href=/posts/ima-7543598325171953/>单测：Vitest + RTL</a></h2><p class=post-meta><time datetime=2027-01-01>2027-01-01</time>
+<span class=post-cat>技术</span></p><p class=post-summary><h2 id=单测vitest--rtl>单测：Vitest + RTL</h2><h2 id=一问答>一、问答</h2><p>1、Testing Library 为什么优先 getByRole 而不是 getByTestId？</p><p>不知。</p><p>2、测 Hook 里的定时器要怎么做？</p><p>不知。</p><p>3、行覆盖率 80% 能说明测试写得好吗？</p><p>不知。</p><h2 id=二vitest>二、Vitest</h2><h3 id=1全局导入>1、全局导入</h3><p>每个测试文件都要导入 test 、 expect 、 describe 和其他函数会显得麻烦，这时可以使用全局导入的方式解决此问题。</p><p>// vitest.config.js
+import { defineConfig } from &lsquo;vitest/config&rsquo;</p><p>export default defineConfig({
+test: {
+globals: true,
+},
+})</p><p>提示：如果你使用 TypeScript，请在 tsconfig.json 的 compilerOptions 中添加 &ldquo;types&rdquo;: [&ldquo;vitest/globals&rdquo;] 以获得正确的类型支持。</p><p>上述配置就能直接不用导入了</p><p>test(&rsquo;no import needed&rsquo;, () => {
+expect(1 + 1).toBe(2)
+})</p><h3 id=2用法testexpectdescribe>2、用法：test、expect、describe</h3><p>1）test</p><p>test是测试用例的单位，用来承载测试用例内容。具体示例：</p><p>import { expect, test } from &lsquo;vitest&rsquo;</p></p><p class=post-tags>周记</p></article><article class=post-card><h2><a href=/posts/ima-7543598073511963/>eslint</a></h2><p class=post-meta><time datetime=2026-12-29>2026-12-29</time>
 <span class=post-cat>技术</span></p><p class=post-summary><p>用于检测代码编写和格式化问题。</p><h3 id=1准备>1、准备</h3><p>安装相关依赖：</p><p>eslint</p><p>@typescript-eslint/parser</p><p>@typescript-eslint/eslint-plugin</p><p>jiti。具体看配置文件类型，如果是ts文件，就需要安装此依赖。若为mjs文件，则无需安装。</p><p>\neslint.config.ts\n</p><h3 id=2创建配置文件>2、创建配置文件</h3><p>执行初始化指令</p><p>npx eslint -init</p><p>生成配置如下：</p><p>import js from &lsquo;@eslint/js&rsquo;
 import globals from &lsquo;globals&rsquo;
 import tseslint from &rsquo;typescript-eslint'
